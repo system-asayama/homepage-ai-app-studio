@@ -20,6 +20,7 @@
       <nav class="nav">
         <a href="{{ url_for('index') }}#how">使い方</a>
         <a href="{{ url_for('index') }}#plans">プラン</a>
+        <a href="{{ url_for('index') }}#support">有料サポート</a>
         <a href="{{ url_for('index') }}#faq">よくある質問</a>
         {% if login_url %}<a href="{{ login_url }}">ログイン</a>{% endif %}
         <a href="{{ register_url }}" class="btn btn--small">無料で登録</a>
@@ -37,6 +38,7 @@
       <nav class="footer__nav">
         <a href="{{ url_for('index') }}#how">使い方</a>
         <a href="{{ url_for('index') }}#plans">プラン</a>
+        <a href="{{ url_for('index') }}#support">有料サポート</a>
         <a href="{{ url_for('guide_github') }}">GitHubの登録方法</a>
         <a href="{{ url_for('guide_xserver') }}">エックスサーバーVPSの登録方法</a>
         <a href="{{ url_for('guide_conoha') }}">ConoHa VPSの登録方法</a>
