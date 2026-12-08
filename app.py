@@ -78,6 +78,11 @@ def guide_conoha():
     return render_template("guide_conoha.html")
 
 
+@app.route("/guide/ai-tools")
+def guide_ai():
+    return render_template("guide_ai.html")
+
+
 @app.route("/contact", methods=["POST"])
 def contact():
     name = request.form.get("name", "").strip()
