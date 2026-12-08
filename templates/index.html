@@ -109,7 +109,7 @@
             <span class="step__num">2</span>
             <h3>登録して、GitHubとサーバーをつなぐ</h3>
             <p>AI App Studioに登録し、アプリの保管場所「GitHub（ギットハブ）」とつなぎます。サーバーはIPアドレスとパスワードを入れるだけ。</p>
-            <p class="step__link"><a href="{{ url_for('guide_github') }}">📘 GitHubの登録方法を見る</a></p>
+            <p class="step__link"><a href="{{ url_for('guide_github') }}">📘 GitHubの登録方法を見る</a><br><a href="{{ url_for('guide_build') }}">📘 AI（Claude Code・ChatGPT）で作って公開するまで</a></p>
           </li>
           <li class="step reveal">
             <span class="step__num">3</span>
@@ -124,6 +124,7 @@
         </ol>
         <p class="steps__note">💡 ドメインをサーバーにつなぐ設定は、ドメインの管理画面でサーバーのIPアドレスを登録するだけ。Cloudflare（無料）とつなげば、これも自動になります。</p>
         <p class="steps__note">💡 アプリを直したときも、GitHubの中身を新しくするだけで、公開中のアプリも自動で最新になります。</p>
+        <p class="steps__note">🤖 アプリは、Claude Code や ChatGPT（Codex）に GitHub をつないで作ります。全体の流れは<a href="{{ url_for('guide_build') }}">「AIで作って公開するまで」</a>で説明しています。</p>
       </div>
     </section>
 
@@ -323,8 +324,12 @@
             <p>アプリの中身（プログラム）を保管しておくための、世界中で使われている無料のサービスです。AIでアプリを作ると、ここに保管することがよくあります。アカウントは無料で作れます。登録のしかたは<a href="{{ url_for('guide_github') }}">「GitHubの登録方法」</a>で説明しています。</p>
           </details>
           <details class="faq__item">
+            <summary>アプリはどうやって作るのですか？</summary>
+            <p>Claude Code や ChatGPT の Codex に GitHub をつなぎ、作りたいアプリを日本語で伝えると、AI がプログラムを書いて GitHub に保管してくれます。それを AI App Studio が公開します。Claude や ChatGPT のチャットを AI App Studio とつなげば、チャットだけで作ることもできます。くわしくは<a href="{{ url_for('guide_build') }}">「AIで作って公開するまで」</a>をご覧ください。</p>
+          </details>
+          <details class="faq__item">
             <summary>公開したアプリを直したいときは？</summary>
-            <p>GitHubに保管しているアプリを新しくすれば、公開中のアプリも自動で最新になります。もう一度ボタンを押す必要はありません。</p>
+            <p>Claude Code や Codex に直してもらい、GitHub で反映（マージ）すれば、公開中のアプリも自動で最新になります。もう一度ボタンを押す必要はありません。</p>
           </details>
           <details class="faq__item">
             <summary>公開したら、動かなくなってしまいました。</summary>
@@ -394,6 +399,7 @@
         <a href="#features">できること</a>
         <a href="#plans">プラン</a>
         <a href="#support">有料サポート</a>
+        <a href="{{ url_for('guide_build') }}">AIで作って公開するまで</a>
         <a href="{{ url_for('guide_github') }}">GitHubの登録方法</a>
         <a href="{{ url_for('guide_xserver') }}">エックスサーバーVPSの登録方法</a>
         <a href="{{ url_for('guide_conoha') }}">ConoHa VPSの登録方法</a>

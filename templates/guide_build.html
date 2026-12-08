@@ -1,0 +1,221 @@
+{% extends "guide_base.html" %}
+{% block title %}AIでアプリを作って公開するまで（Claude Code・ChatGPT × GitHub × AI App Studio）{% endblock %}
+{% block description %}Claude Code や ChatGPT でアプリを作り、GitHub に保管し、AI App Studio で公開するまでの全体の流れを、はじめての方向けにやさしく説明します。{% endblock %}
+{% block content %}
+    <section class="guide-hero">
+      <div class="container container--narrow">
+        <p class="crumb"><a href="{{ url_for('index') }}">トップ</a> › 利用ガイド</p>
+        <p class="section__eyebrow">GUIDE</p>
+        <h1 class="guide-hero__title">AIでアプリを作って<br>公開するまで</h1>
+        <p class="guide-hero__lead">
+          Claude Code・ChatGPT・GitHub・AI App Studio を<strong>どうつなげて使うのか</strong>、全体の流れを説明します。<br>
+          最初に一度つなげてしまえば、あとは「AIに頼む → 確認して反映」をくり返すだけです。
+        </p>
+        <ul class="guide-meta">
+          <li>⏱ かかる時間：<strong>つなぐのは約30分</strong></li>
+          <li>📝 先にやっておくこと：<a href="{{ url_for('guide_github') }}">GitHubの登録</a>・サーバーの用意</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container container--narrow guide">
+      <nav class="toc" aria-label="もくじ">
+        <p class="toc__title">📑 もくじ</p>
+        <ol>
+          <li><a href="#roles">3つの道具の役割</a></li>
+          <li><a href="#ways">作り方は2通り</a></li>
+          <li><a href="#repo">アプリの保管場所（リポジトリ）を作る</a></li>
+          <li><a href="#claude-code">方法A-1：Claude Code で作る</a></li>
+          <li><a href="#codex">方法A-2：ChatGPT（Codex）で作る</a></li>
+          <li><a href="#chat">方法B：チャットだけで作る（AI App Studio 経由）</a></li>
+          <li><a href="#publish">はじめての公開と、2回目からの更新</a></li>
+          <li><a href="#safety">安全に使うために</a></li>
+          <li><a href="#trouble">困ったとき</a></li>
+        </ol>
+      </nav>
+
+      <!-- 1 -->
+      <section class="guide-sec" id="roles">
+        <h2><span class="guide-sec__num">1</span>3つの道具の役割</h2>
+        <p>アプリを作って公開するまでに、3つの道具がそれぞれの仕事をします。</p>
+        <table class="terms">
+          <tr><th>道具</th><th>役割</th><th>たとえると</th></tr>
+          <tr><td>Claude Code / ChatGPT</td><td>アプリの中身（プログラム）を<strong>作る・直す</strong></td><td>大工さん</td></tr>
+          <tr><td>GitHub</td><td>できたアプリを<strong>保管する</strong>。変更の記録も全部残る</td><td>設計図の保管庫</td></tr>
+          <tr><td>AI App Studio</td><td>保管されたアプリを、あなたのサーバーで<strong>公開する</strong></td><td>お店を開ける係</td></tr>
+        </table>
+        <div class="flow-mini">
+          <span>🤖 AIが作る</span><b>→</b><span>🐙 GitHubに保管</span><b>→</b><span>◆ AI App Studioが公開</span><b>→</b><span>🌐 あなたのURL</span>
+        </div>
+        <p>いちど流れを作ると、<strong>GitHub のアプリが新しくなるたびに、公開中のアプリも自動で新しくなります</strong>。あなたがするのは「AIに頼む」と「確認して反映する」だけです。</p>
+      </section>
+
+      <!-- 2 -->
+      <section class="guide-sec" id="ways">
+        <h2><span class="guide-sec__num">2</span>作り方は2通り</h2>
+        <table class="terms">
+          <tr><th>方法</th><th>使うもの</th><th>向いている人</th></tr>
+          <tr><td>A. AIを GitHub に直接つなぐ<br><span class="small">（おすすめ）</span></td><td>Claude Code、または ChatGPT の Codex</td><td>ちゃんとしたアプリを作りたい。何度も直しながら育てたい</td></tr>
+          <tr><td>B. チャットだけで作る</td><td>Claude・ChatGPT のチャット ＋ AI App Studio の接続</td><td>まずは小さなアプリやページを試しに作ってみたい</td></tr>
+        </table>
+        <div class="tip">💡 どちらの方法でも、最後に公開するのは AI App Studio です。途中で A と B を切りかえても大丈夫です。</div>
+      </section>
+
+      <!-- 3 -->
+      <section class="guide-sec" id="repo">
+        <h2><span class="guide-sec__num">3</span>アプリの保管場所（リポジトリ）を作る</h2>
+        <p>GitHub では、アプリ1つにつき1つの保管場所を作ります。これを「<strong>リポジトリ</strong>」と呼びます。</p>
+        <ol class="gsteps">
+          <li class="gstep">
+            <h3>GitHub で新しいリポジトリを作る</h3>
+            <p>GitHub にログインし、右上の <span class="kbd">＋</span> → <span class="kbd">New repository</span>（新しいリポジトリ）を押します。</p>
+            <table class="terms">
+              <tr><th>項目</th><th>入れるもの</th></tr>
+              <tr><td>Repository name</td><td>アプリの名前（半角英数字とハイフン。例：<code>my-yoyaku</code>）</td></tr>
+              <tr><td>公開範囲</td><td><strong>Private</strong>（自分だけが見られる）がおすすめ</td></tr>
+              <tr><td>Add a README file</td><td><strong>チェックを入れる</strong>（空っぽだと AI が作業を始められないことがあります）</td></tr>
+            </table>
+            <p><span class="kbd">Create repository</span> を押せば完成です。</p>
+          </li>
+          <li class="gstep">
+            <h3>AI App Studio に読み込む</h3>
+            <p>AI App Studio と GitHub をつないでいれば、作ったリポジトリは AI App Studio の一覧にも出てきます。出てこないときは、<a href="{{ url_for('guide_github') }}">GitHubの登録方法</a>の「AI App Studio とつなぐ」を確認してください。</p>
+          </li>
+        </ol>
+        <div class="tip">💡 方法B（チャットだけで作る）なら、「<code>my-yoyaku</code> という名前で新しいリポジトリを作って」と AI に頼むだけで、この作業も AI App Studio がやってくれます。</div>
+      </section>
+
+      <!-- 4 -->
+      <section class="guide-sec" id="claude-code">
+        <h2><span class="guide-sec__num">4</span>方法A-1：Claude Code で作る</h2>
+        <p>Claude Code は、Anthropic の「プログラムを書くのが得意な Claude」です。ブラウザ（<code>claude.ai/code</code>）や Claude のアプリから使えます。GitHub のリポジトリを直接読み書きして、アプリを作ってくれます。</p>
+        <ol class="gsteps">
+          <li class="gstep">
+            <h3>Claude Code を開いて GitHub をつなぐ</h3>
+            <p><a class="btn btn--primary" href="https://claude.ai/code" target="_blank" rel="noopener">Claude Code を開く ↗</a></p>
+            <p>はじめて使うときは、GitHub とつなぐ案内が出ます。画面にそって GitHub にログインし、Claude にリポジトリの読み書きを<strong>許可</strong>します（対象を選べるときは、3 で作ったリポジトリを選びます）。</p>
+          </li>
+          <li class="gstep">
+            <h3>リポジトリを選んで、作りたいものを伝える</h3>
+            <p>作業するリポジトリ（例：<code>my-yoyaku</code>）を選び、作りたいアプリを日本語で伝えます。</p>
+            <div class="prompts">
+              <p>💬 「美容室の予約アプリを作って。お客さんが日時とメニューを選んで予約でき、店側は予約一覧を見られるようにして。AI App Studio で公開するので、Docker で動くようにして」</p>
+            </div>
+            <p>Claude Code がプログラムを書き、GitHub に保存します。</p>
+          </li>
+          <li class="gstep">
+            <h3>変更を確認して「反映」する</h3>
+            <p>Claude Code は、作った内容を「<strong>プルリクエスト</strong>」（変更の提案書）として GitHub に出します。GitHub でその提案を開き、<span class="kbd">Merge pull request</span>（反映する）を押すと、アプリの本体（<code>main</code>）に反映されます。</p>
+            <div class="tip">💡 Claude に「プルリクエストを作って、main にマージして」と頼めば、反映まで任せることもできます。</div>
+          </li>
+        </ol>
+        <div class="tip">💡 パソコンのターミナルで Claude Code を使っている方は、いつもどおり GitHub に push すれば大丈夫です。AI App Studio との接続方法は<a href="{{ url_for('guide_ai') }}#claude-code">「Claude Code とつなぐ」</a>を見てください。</div>
+      </section>
+
+      <!-- 5 -->
+      <section class="guide-sec" id="codex">
+        <h2><span class="guide-sec__num">5</span>方法A-2：ChatGPT（Codex）で作る</h2>
+        <p>ChatGPT では、プログラムを書く専用の機能「<strong>Codex（コーデックス）</strong>」を使います。ふつうの ChatGPT のチャットではなく、Codex の画面から GitHub につなぎます。</p>
+        <ol class="gsteps">
+          <li class="gstep">
+            <h3>Codex を開いて GitHub をつなぐ</h3>
+            <p><a class="btn btn--primary" href="https://chatgpt.com/codex" target="_blank" rel="noopener">Codex を開く ↗</a></p>
+            <p>画面の案内にそって GitHub とつなぎ、使うリポジトリへのアクセスを<strong>許可</strong>します。続けて、作業するリポジトリ（例：<code>my-yoyaku</code>）を選んで「環境」を作ります。</p>
+          </li>
+          <li class="gstep">
+            <h3>作りたいものを伝える</h3>
+            <p>Claude Code のときと同じように、作りたいアプリを日本語で伝えて、作業を始めてもらいます。</p>
+          </li>
+          <li class="gstep">
+            <h3>プルリクエストを作って「反映」する</h3>
+            <p>作業が終わったら、内容を確認して「プルリクエストを作成」を押します。GitHub でそのプルリクエストを開き、<span class="kbd">Merge pull request</span> を押すと <code>main</code> に反映されます。</p>
+          </li>
+        </ol>
+        <div class="tip">💡 Codex を使えるかどうかや使える回数は、ChatGPT の契約プランによって変わります。</div>
+      </section>
+
+      <!-- 6 -->
+      <section class="guide-sec" id="chat">
+        <h2><span class="guide-sec__num">6</span>方法B：チャットだけで作る（AI App Studio 経由）</h2>
+        <p>Claude や ChatGPT のふつうのチャットを AI App Studio とつなぐと、<strong>AI App Studio を通して</strong> GitHub にリポジトリを作ったり、ファイルを保管したり、公開まで頼めます。GitHub の画面を開かなくても進められます。</p>
+        <ol class="gsteps">
+          <li class="gstep">
+            <h3>AI App Studio とつなぐ</h3>
+            <p><a href="{{ url_for('guide_ai') }}">「Claude・ChatGPTとのつなぎ方」</a>の手順で接続します。接続キーを発行するときの「権限スコープ」に、次を<strong>追加</strong>してください。</p>
+            <table class="terms">
+              <tr><th>権限スコープ</th><th>できるようになること</th></tr>
+              <tr><td>リポジトリ作成</td><td>新しいリポジトリを作る</td></tr>
+              <tr><td>リポへの書き込み</td><td>作ったファイルを GitHub に保管する</td></tr>
+              <tr><td>自動セットアップ実行</td><td>公開の準備（自動セットアップ）を始める</td></tr>
+            </table>
+          </li>
+          <li class="gstep">
+            <h3>チャットで頼む</h3>
+            <div class="prompts">
+              <p>💬 「AI App Studio で <code>my-shop-lp</code> という新しいリポジトリを作って」</p>
+              <p>💬 「そこに、パン屋さんの紹介ページを作って保管して。Docker で動くようにして」</p>
+              <p>💬 「<code>my-shop-lp</code> を、ドメイン <code>pan.my-shop.jp</code> で自動セットアップして」</p>
+            </div>
+            <p>AI が操作の前に「このツールを使ってもいいですか？」と聞いてきたら、内容を確認して許可します。</p>
+          </li>
+        </ol>
+        <div class="warn">⚠️ 方法B は、ファイルの数が少ない小さなアプリやページ向けです。大きなアプリを作ったり、何度も直したりするなら、方法A のほうが確実です。</div>
+      </section>
+
+      <!-- 7 -->
+      <section class="guide-sec" id="publish">
+        <h2><span class="guide-sec__num">7</span>はじめての公開と、2回目からの更新</h2>
+        <h3 class="guide-h3">はじめての公開（1回だけ）</h3>
+        <p>アプリが GitHub に保管できたら、AI App Studio でそのアプリ・サーバー・ドメインを選んで「<strong>🚀 自動セットアップを開始</strong>」を押します。サーバーの準備・自動公開のしくみ・鍵マーク（SSL）が、まとめて設定されます。</p>
+        <p class="small">サーバーとドメインの準備がまだなら：<a href="{{ url_for('guide_xserver') }}">エックスサーバーVPS</a>／<a href="{{ url_for('guide_conoha') }}">ConoHa VPS</a>／<a href="{{ url_for('guide_dns') }}">DNS設定・パケットフィルター</a></p>
+        <h3 class="guide-h3">2回目からの更新（ボタン操作なし）</h3>
+        <div class="flow-mini">
+          <span>🤖 AIに直してもらう</span><b>→</b><span>✅ プルリクエストを確認して反映</span><b>→</b><span>🌐 数分で公開中のアプリも新しくなる</span>
+        </div>
+        <p>自動セットアップのときに、「<code>main</code> が新しくなったら自動で公開し直す」しくみが GitHub に入ります。もう一度ボタンを押す必要はありません。</p>
+        <div class="tip">💡 <strong>「反映（マージ）＝ お客さんが見るアプリが変わる」</strong>と覚えておきましょう。反映の前に、プルリクエストに書かれた変更内容を AI に「何を変えたか、やさしく説明して」と聞くと安心です。</div>
+        <div class="tip">💡 Docker で動くアプリなら、公開に失敗したとき AI App Studio が自動で前の状態に戻します。原因は、AI App Studio とつないだ Claude や ChatGPT に「my-yoyaku の公開が失敗した原因を調べて」と聞けば調べてくれます。</div>
+      </section>
+
+      <!-- 8 -->
+      <section class="guide-sec" id="safety">
+        <h2><span class="guide-sec__num">8</span>安全に使うために</h2>
+        <ul class="plain-list">
+          <li>リポジトリは <strong>Private（非公開）</strong>にしておきましょう。</li>
+          <li>パスワードや API キーを、<strong>プログラムの中に直接書かない</strong>ように AI に伝えましょう（「パスワードは環境変数で読むようにして」と頼めばOKです）。</li>
+          <li>AI に GitHub を許可するときは、<strong>使うリポジトリだけ</strong>を選べるなら、そうしましょう。</li>
+          <li>反映（マージ）は、内容を確認してから。わからないところは AI に説明してもらいましょう。</li>
+        </ul>
+      </section>
+
+      <!-- 9 -->
+      <section class="guide-sec" id="trouble">
+        <h2><span class="guide-sec__num">9</span>困ったとき</h2>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>Claude Code や Codex で、自分のリポジトリが選べません。</summary>
+            <p>GitHub とつないだときに、そのリポジトリへのアクセスを許可していない可能性があります。GitHub の「Settings」→「Applications」で、Claude や ChatGPT のアプリを開き、対象のリポジトリを追加してください。</p>
+          </details>
+          <details class="faq__item">
+            <summary>AI が作業を終えたのに、公開中のアプリが変わりません。</summary>
+            <p>プルリクエストが<strong>まだ反映（マージ）されていない</strong>ことがほとんどです。GitHub でプルリクエストを開き、<span class="kbd">Merge pull request</span> を押してください。はじめての公開なら、AI App Studio で「🚀 自動セットアップを開始」を押す必要があります。</p>
+          </details>
+          <details class="faq__item">
+            <summary>反映したら、アプリが動かなくなりました。</summary>
+            <p>AI App Studio とつないだ Claude や ChatGPT に、「my-yoyaku が動かない。エラーの記録を見て原因を調べて」と頼んでください。原因がわかったら、Claude Code や Codex に直してもらい、もう一度反映します。</p>
+          </details>
+          <details class="faq__item">
+            <summary>方法B で「権限がありません」と言われます。</summary>
+            <p>接続キーに必要な権限スコープ（リポジトリ作成・リポへの書き込み・自動セットアップ実行）が入っていません。新しい接続キーを、権限を追加して発行し直してください。</p>
+          </details>
+        </div>
+        <p class="small">※ Claude・ChatGPT・GitHub の画面のデザインや名前は、変わることがあります。</p>
+      </section>
+
+      <div class="guide-next">
+        <p class="guide-next__title">ひとりで進めるのが不安なら</p>
+        <p>アプリ1本ができて公開されるまで、やり方を教えながら一緒に進める有料プランもあります。</p>
+        <a href="{{ url_for('index') }}#support" class="btn btn--primary">有料サポートを見る</a>
+      </div>
+    </div>
+{% endblock %}
