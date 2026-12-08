@@ -8,6 +8,8 @@ services:
       - "${WEB_PORT:-8080}:8000"
     environment:
       DATABASE_URL: postgresql://app:app@db:5432/homepage_ai_app_studio
+      SECRET_KEY: ${SECRET_KEY:-}
+      AAS_URL: ${AAS_URL:-}
     depends_on:
       - db
     restart: unless-stopped

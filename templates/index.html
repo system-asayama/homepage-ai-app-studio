@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI App Studio｜作って、公開して、見守って、直す。アプリづくりをまるごとAIと。</title>
+  <meta name="description" content="AI App Studio（AIアプリスタジオ）は、AIの力で自分のWebアプリを作り、公開し、運用し、問題が起きたら直すところまでを一つにまとめたサービスです。サーバーやプログラミングの専門知識は要りません。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#top" class="logo"><span class="logo__mark">◆</span> AI App Studio</a>
+      <button class="nav-toggle" aria-label="メニュー" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav">
+        <a href="#how">はじめ方</a>
+        <a href="#features">できること</a>
+        <a href="#ai">AI解析</a>
+        <a href="#faq">よくある質問</a>
+        {% if login_url %}<a href="{{ login_url }}">ログイン</a>{% endif %}
+        <a href="{{ register_url }}" class="btn btn--small">無料で登録</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div>
+          <p class="hero__eyebrow">AIアプリスタジオ</p>
+          <h1 class="hero__title"><span class="nw">作って、</span><span class="nw">公開して、</span><br><span class="grad"><span class="nw">見守って、</span><span class="nw">直す。</span></span></h1>
+          <p class="hero__lead">
+            AIの力で、自分専用のWebアプリを作ってインターネットに公開。<br>
+            公開したあとの稼働確認やエラーの原因調査まで、ひとつの画面で。<br>
+            サーバーやプログラミングの専門知識は、要りません。
+          </p>
+          <div class="hero__cta">
+            <a href="{{ register_url }}" class="btn btn--primary">無料で登録する</a>
+            <a href="#how" class="btn btn--ghost">はじめ方を見る</a>
+          </div>
+        </div>
+
+        <!-- 画面イメージ -->
+        <div class="demo reveal" aria-label="AI App Studio の画面イメージ">
+          <div class="demo__window">
+            <div class="demo__bar"><i></i><i></i><i></i><span>AI App Studio ─ 予約管理アプリ</span></div>
+            <div class="demo__body">
+              <div class="mock__head">
+                <strong>予約管理アプリ</strong>
+                <span class="mock__btn">🚀 おまかせ公開</span>
+              </div>
+              <div class="status">
+                <div class="status__row"><span class="dot dot--ok"></span>公開中<a>https://yoyaku.example.app</a></div>
+                <div class="status__row"><span class="dot dot--ok"></span>コンテナ稼働中<span class="status__sub">web / db</span></div>
+              </div>
+              <div class="chat chat--ai">
+                <span class="chat__ai">✦ AIログ解析</span>
+                <b>原因候補：</b>データベースの接続先設定が見つかりません。<br>
+                <b>修正方針：</b>環境変数 DATABASE_URL を設定して再デプロイしてください。
+              </div>
+              <div class="mock__actions">
+                <span>📜 デプロイ履歴</span><span>↩ 前の状態に戻す</span><span>🔍 コードレビュー</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section__head">
+          <p class="section__eyebrow">HOW TO START</p>
+          <h2 class="section__title">4ステップで、アプリを公開</h2>
+          <p class="section__desc">むずかしい環境構築やサーバーの契約は要りません。</p>
+        </div>
+        <ol class="steps steps--4">
+          <li class="step reveal">
+            <span class="step__num">1</span>
+            <h3>登録する</h3>
+            <p>メールアドレスとパスワードで登録。届いた確認メールのリンクを開けば準備完了です。</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">2</span>
+            <h3>アプリを作る</h3>
+            <p>「内蔵プロジェクト」で名前とテンプレートを選んで作成。中身はAIに手伝ってもらいながら仕上げます。</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">3</span>
+            <h3>おまかせ公開</h3>
+            <p>ボタンを押すだけ。サーバーの用意や設定は運営のサーバーにおまかせで、公開URLが発行されます。</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">4</span>
+            <h3>使ってもらう</h3>
+            <p>URLを共有すれば、誰でもアクセスできます。直したらもう一度押すだけで最新版に更新。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Features: 5 flows -->
+    <section class="section section--alt" id="features">
+      <div class="container">
+        <div class="section__head">
+          <p class="section__eyebrow">FEATURES</p>
+          <h2 class="section__title">アプリづくりの「全部」が、ここに</h2>
+          <p class="section__desc">コードを作るだけで終わらない。公開・運用・修正までをひとつのサービスで。</p>
+        </div>
+        <div class="cards">
+          <article class="card reveal">
+            <div class="card__icon">🛠️</div>
+            <p class="card__label">作る</p>
+            <h3>AIと一緒にアプリを作る</h3>
+            <p>プロジェクト作成、ファイルの作成・編集、AIによるコードレビュー、プロジェクト複製。Dockerの設定も足りなければ自動で補います。</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">🗂️</div>
+            <p class="card__label">管理する</p>
+            <h3>コードとチームを管理する</h3>
+            <p>GitHubを使わない「内蔵プロジェクト」でも、ブランチ管理や共同編集ができます。既存のGitHubリポジトリとの連携にも対応。</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">🚀</div>
+            <p class="card__label">公開する</p>
+            <h3>ボタンひとつで公開する</h3>
+            <p>Docker・nginx・HTTPS(SSL)の設定まで自動で。本番/開発など環境ごとにサーバー・ドメインを分けたデプロイ、履歴、ロールバックも。</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">👀</div>
+            <p class="card__label">見守る</p>
+            <h3>動いているか見守る</h3>
+            <p>コンテナの稼働状態やログをいつでも確認。デプロイに失敗したときはメールでお知らせします。</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">🩺</div>
+            <p class="card__label">直す</p>
+            <h3>エラーをAIが調べる</h3>
+            <p>ログからエラーを抜き出し、AIが原因候補・修正方針・次に実行すべきコマンドを提示します。</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">🔌</div>
+            <p class="card__label">つなぐ</p>
+            <h3>AIツールから操作する</h3>
+            <p>MCPに対応。Claude などのAIツールとつなげば、アプリの操作や確認をAIに頼めます。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI log analysis -->
+    <section class="section" id="ai">
+      <div class="container">
+        <div class="section__head">
+          <p class="section__eyebrow">AI LOG ANALYSIS</p>
+          <h2 class="section__title">「動かない」を、AIが読み解く</h2>
+          <p class="section__desc">ログをそのままAIに送るのではなく、整理して、秘密情報を隠してから解析します。</p>
+        </div>
+        <ol class="pipeline reveal">
+          <li><span>📥</span>ログ取得</li>
+          <li><span>🧹</span>エラー抽出・整理</li>
+          <li><span>🙈</span>秘密情報マスク</li>
+          <li><span>✦</span>AI解析</li>
+        </ol>
+        <div class="results">
+          <div class="result reveal"><h3>原因候補</h3><p>何が起きているのかを、わかりやすい言葉で。</p></div>
+          <div class="result reveal"><h3>修正方針</h3><p>どこをどう直せばよいかを提示します。</p></div>
+          <div class="result reveal"><h3>次のコマンド</h3><p>次に実行すべき操作まで案内します。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compare -->
+    <section class="section section--alt" id="compare">
+      <div class="container container--narrow">
+        <div class="section__head">
+          <p class="section__eyebrow">WHY AI APP STUDIO</p>
+          <h2 class="section__title">公開までの「面倒」を、まるごと省く</h2>
+        </div>
+        <div class="compare reveal">
+          <div class="compare__col">
+            <h3>ふつうのアプリ公開</h3>
+            <ul>
+              <li>サーバーを契約して設定する</li>
+              <li>Docker・nginx・HTTPSを自分で構築</li>
+              <li>エラーはログを読んで自力で調査</li>
+              <li>戻すときはコマンド操作</li>
+            </ul>
+          </div>
+          <div class="compare__col compare__col--accent">
+            <h3>AI App Studio</h3>
+            <ul>
+              <li>おまかせ公開ならサーバー不要</li>
+              <li>公開に必要な設定は自動</li>
+              <li>AIが原因と直し方を提示</li>
+              <li>デプロイ履歴から元に戻せる</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security -->
+    <section class="section" id="security">
+      <div class="container">
+        <div class="section__head">
+          <p class="section__eyebrow">SECURITY</p>
+          <h2 class="section__title">大切な情報を、しっかり守る</h2>
+        </div>
+        <div class="cards cards--3">
+          <article class="card reveal">
+            <div class="card__icon">🔐</div>
+            <h3>APIキーは暗号化して保存</h3>
+            <p>AIサービスのAPIキーやGitHubトークンなどの認証情報は、サーバー側で暗号化して保存します。</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">🙈</div>
+            <h3>AIに送る前にマスク</h3>
+            <p>パスワード、APIキー、接続文字列、メールアドレスなどは、AIへ送る前に自動で隠します。</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">🔑</div>
+            <h3>本人確認つきの登録</h3>
+            <p>登録時はメールによる本人確認を行い、パスワードはハッシュ化して保存します。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--alt" id="faq">
+      <div class="container container--narrow">
+        <div class="section__head">
+          <p class="section__eyebrow">FAQ</p>
+          <h2 class="section__title">よくある質問</h2>
+        </div>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>プログラミングやサーバーの知識がなくても使えますか？</summary>
+            <p>はい。アプリ作りはAIが手伝い、公開は「おまかせ公開」のボタンを押すだけです。サーバーの契約や設定は必要ありません。</p>
+          </details>
+          <details class="faq__item">
+            <summary>登録すればすぐに全部の機能が使えますか？</summary>
+            <p>「内蔵プロジェクト」と「おまかせ公開」は運営の許可制です。登録後、使いたい旨をお知らせいただくと利用できるようになります。</p>
+          </details>
+          <details class="faq__item">
+            <summary>AIの利用料はかかりますか？</summary>
+            <p>AI機能は、ご自身で登録したAIサービス（OpenAI / Claude / Gemini など）のAPIキーを使って動きます。AIの利用料は、そのAPIキー側で発生します。</p>
+          </details>
+          <details class="faq__item">
+            <summary>GitHubのリポジトリを使うこともできますか？</summary>
+            <p>はい。GitHubと連携して既存のリポジトリを接続できます。GitHubを使わない「内蔵プロジェクト」とお好みで使い分けられます。</p>
+          </details>
+          <details class="faq__item">
+            <summary>自分のサーバーに公開することはできますか？</summary>
+            <p>はい。SSHで接続できるサーバーやHerokuへのデプロイに対応しています。本番・開発など環境ごとにサーバーやドメインを分けることもできます。</p>
+          </details>
+          <details class="faq__item">
+            <summary>公開したアプリを直したら、どうすれば更新できますか？</summary>
+            <p>もう一度「おまかせ公開」を押すと最新版に更新されます。うまく動かないときは、デプロイ履歴から前の状態に戻すこともできます。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section--contact" id="contact">
+      <div class="container container--narrow">
+        <div class="section__head">
+          <p class="section__eyebrow">CONTACT</p>
+          <h2 class="section__title">利用申請・お問い合わせ</h2>
+          <p class="section__desc">「内蔵プロジェクト」「おまかせ公開」の利用申請や、ご質問はこちらからどうぞ。</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% for category, message in messages %}
+            <div class="alert alert--{{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endwith %}
+
+        <form class="form" action="{{ url_for('contact') }}" method="post">
+          <div class="form__row">
+            <label><span class="form__label">お名前 <span class="req">必須</span></span>
+              <input type="text" name="name" required maxlength="100" autocomplete="name">
+            </label>
+            <label><span class="form__label">会社名・団体名</span>
+              <input type="text" name="company" maxlength="200" autocomplete="organization">
+            </label>
+          </div>
+          <label><span class="form__label">メールアドレス <span class="req">必須</span></span>
+            <input type="email" name="email" required maxlength="200" autocomplete="email">
+          </label>
+          <label><span class="form__label">内容 <span class="req">必須</span></span>
+            <textarea name="message" rows="6" required maxlength="5000" placeholder="例：内蔵プロジェクトとおまかせ公開を使いたいです（登録済みのメールアドレス：〜）"></textarea>
+          </label>
+          <button type="submit" class="btn btn--primary btn--block">送信する</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#top" class="logo logo--light"><span class="logo__mark">◆</span> AI App Studio</a>
+      <nav class="footer__nav">
+        <a href="#how">はじめ方</a>
+        <a href="#features">できること</a>
+        <a href="#ai">AI解析</a>
+        <a href="#security">セキュリティ</a>
+        <a href="#faq">よくある質問</a>
+        <a href="#contact">お問い合わせ</a>
+      </nav>
+      <p class="footer__copy">&copy; <span id="year"></span> AI App Studio. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
