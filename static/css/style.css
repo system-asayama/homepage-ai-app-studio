@@ -216,7 +216,7 @@ h1, h2, h3 { line-height: 1.35; margin: 0; }
 .plan h3 { font-size: 1.3rem; }
 .plan__tag { margin: 0; align-self: flex-start; font-size: .75rem; font-weight: 900; padding: 3px 12px; border-radius: 999px; background: var(--c-bg-alt); color: var(--c-primary); }
 .plan__lead { margin: 0; color: var(--c-muted); }
-.plan ul { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 8px; flex: 1; }
+.plan ul { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 8px; flex: 1; align-content: start; }
 .plan li { padding-left: 24px; position: relative; }
 .plan li::before { content: "✓"; position: absolute; left: 0; color: var(--c-primary); font-weight: 900; }
 .plan--accent { border: 2px solid transparent; background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box; }
@@ -313,3 +313,5 @@ pre.code { background: var(--c-dark); color: #e2e8f0; border-radius: 12px; paddi
   }
 .guide-h3 { font-size: 1.1rem; font-weight: 900; margin: 24px 0 10px; }
 .support-note { text-align: center; margin-top: 20px; }
+.plan__price { margin: 0; font-size: 2rem; font-weight: 900; color: var(--c-text, #0f172a); line-height: 1.2; }
+.plan__price span { font-size: .9rem; font-weight: 700; color: var(--c-muted); margin-left: 4px; }
