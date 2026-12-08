@@ -1,0 +1,13 @@
+      <section class="guide-sec" id="domain">
+        <h2><span class="guide-sec__num">{{ domain_num }}</span>ドメインをサーバーにつなぐ</h2>
+        <p>アプリを自分のドメイン（例：<code>yoyaku.my-shop.jp</code>）で公開するには、<strong>「このドメインは、このサーバーです」という登録</strong>が必要です。ドメインを取得した会社の管理画面で、次の1行を追加します。</p>
+        <table class="terms">
+          <tr><th>項目</th><th>入れるもの</th><th>例</th></tr>
+          <tr><td>種別（タイプ）</td><td><strong>A</strong>（「A(通常)」と表示されることも）</td><td>A</td></tr>
+          <tr><td>ホスト名（名称）</td><td>公開に使う名前。ドメインそのものなら空欄や <code>@</code></td><td><code>yoyaku</code></td></tr>
+          <tr><td>内容（値）</td><td>サーバーの<strong>IPアドレス</strong></td><td><code>{{ ip_example }}</code></td></tr>
+        </table>
+        <div class="warn">⚠️ <strong>設定する場所に注意してください。</strong>ドメインの「ネームサーバー」が別の会社に向いていると、いくら登録しても反映されません。たとえばエックスサーバーで買ったドメインでも、ネームサーバーを ConoHa に変えている場合は、<strong>ConoHa の DNS 画面</strong>で登録します。どこで設定すればよいかわからないときは、<a href="{{ url_for('index') }}#contact">お問い合わせ</a>ください。</div>
+        <div class="tip">💡 登録してから反映されるまで、数分〜1時間ほどかかることがあります。反映前に公開すると「鍵マーク（安全な通信）」の設定に失敗することがありますが、反映後に AI App Studio の「SSL証明書を再発行」を押せば大丈夫です。</div>
+        <div class="tip">💡 Cloudflare（無料）とつなぐと、この登録も AI App Studio が自動で行えるようになります。</div>
+      </section>

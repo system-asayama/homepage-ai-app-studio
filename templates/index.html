@@ -102,6 +102,7 @@
             <span class="step__num">1</span>
             <h3>サーバーとドメインを用意</h3>
             <p>エックスサーバーVPS・ConoHa VPS・さくらのVPSなどでサーバーを借り、公開に使うドメイン（例：my-shop.jp）を取得します。</p>
+            <p class="step__link"><a href="{{ url_for('guide_xserver') }}">📘 エックスサーバーVPSの登録方法</a><br><a href="{{ url_for('guide_conoha') }}">📘 ConoHa VPSの登録方法</a></p>
           </li>
           <li class="step reveal">
             <span class="step__num">2</span>
@@ -286,7 +287,7 @@
           </details>
           <details class="faq__item">
             <summary>サーバーとドメインは、どこで用意すればいいですか？</summary>
-            <p>サーバーは、エックスサーバーVPS・ConoHa VPS・さくらのVPS などの「VPS（仮想専用サーバー）」に対応しています。ドメインは、エックスサーバードメインやお名前.com など、お好きな会社で取得したものを使えます。</p>
+            <p>サーバーは、エックスサーバーVPS・ConoHa VPS・さくらのVPS などの「VPS（仮想専用サーバー）」に対応しています。ドメインは、エックスサーバードメインやお名前.com など、お好きな会社で取得したものを使えます。申し込み方法は<a href="{{ url_for('guide_xserver') }}">「エックスサーバーVPSの登録方法」</a>と<a href="{{ url_for('guide_conoha') }}">「ConoHa VPSの登録方法」</a>で説明しています。</p>
           </details>
           <details class="faq__item">
             <summary>サーバーやドメインを用意せずに公開することはできますか？</summary>
@@ -344,6 +345,8 @@
         <a href="#features">できること</a>
         <a href="#plans">プラン</a>
         <a href="{{ url_for('guide_github') }}">GitHubの登録方法</a>
+        <a href="{{ url_for('guide_xserver') }}">エックスサーバーVPSの登録方法</a>
+        <a href="{{ url_for('guide_conoha') }}">ConoHa VPSの登録方法</a>
         <a href="#security">安全への取り組み</a>
         <a href="#faq">よくある質問</a>
         <a href="#contact">お問い合わせ</a>
