@@ -22,6 +22,7 @@
         <a href="#features">できること</a>
         <a href="#plans">プラン</a>
         <a href="#support">サポート</a>
+        <a href="{{ url_for('guide_manual') }}">取扱説明書</a>
         <a href="#faq">よくある質問</a>
         <a href="{{ blog_url }}" target="_blank" rel="noopener">ブログ</a>
         {% if login_url %}<a href="{{ login_url }}">ログイン</a>{% endif %}
@@ -45,7 +46,7 @@
           </p>
           <div class="hero__cta">
             <a href="{{ register_url }}" class="btn btn--primary">無料で登録する</a>
-            <a href="#how" class="btn btn--ghost">使い方を見る</a>
+            <a href="{{ url_for('guide_manual') }}" class="btn btn--ghost">📖 取扱説明書</a>
           </div>
           <p class="hero__note"><span class="nw">✓ パソコンに詳しくなくてもOK</span>　<span class="nw">✓ むずかしい設定は自動</span></p>
         </div>
