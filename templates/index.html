@@ -21,6 +21,7 @@
         <a href="#how">使い方</a>
         <a href="#features">できること</a>
         <a href="#plans">プラン</a>
+        <a href="#support">サポート</a>
         <a href="#faq">よくある質問</a>
         {% if login_url %}<a href="{{ login_url }}">ログイン</a>{% endif %}
         <a href="{{ register_url }}" class="btn btn--small">無料で登録</a>
@@ -203,8 +204,49 @@
       </div>
     </section>
 
+    <!-- Support -->
+    <section class="section section--alt" id="support">
+      <div class="container container--narrow">
+        <div class="section__head">
+          <p class="section__eyebrow">SUPPORT</p>
+          <h2 class="section__title"><span class="nw">自分でやるのが</span><span class="nw">不安な方へ</span><br><span class="nw">有料サポートも</span><span class="nw">あります</span></h2>
+          <p class="section__desc">基本プランは無料のぶん、設定は利用ガイドを見ながらご自身で進めていただきます。<br class="pc-only">「最初だけ手伝ってほしい」「一から教えてほしい」という方は、こちらをお選びください。</p>
+        </div>
+        <div class="plans">
+          <div class="plan reveal">
+            <p class="plan__tag">作業だけおまかせ</p>
+            <h3>初期設定のみプラン</h3>
+            <p class="plan__lead">むずかしい準備だけ、こちらで済ませます。</p>
+            <ul>
+              <li>サーバーの通信の許可（パケットフィルター）</li>
+              <li>ドメインの設定（DNS）</li>
+              <li>AI App Studio へのサーバー登録・GitHub との連携</li>
+              <li>あとは「🚀 自動セットアップを開始」を押すだけの状態に</li>
+            </ul>
+            <p class="small">こんな方に：アプリはもうある。とにかく早く公開したい。</p>
+            <a href="#contact" class="btn btn--ghost btn--block">申し込む・料金を聞く</a>
+          </div>
+          <div class="plan plan--accent reveal">
+            <p class="plan__tag">おすすめ</p>
+            <h3>アプリ1本完成まで<br>完全コンサルティングプラン</h3>
+            <p class="plan__lead">アプリが1本できて公開されるまで、一緒に進めます。</p>
+            <ul>
+              <li>どんなアプリを作るか、アイデアの整理から</li>
+              <li>AI を使ったアプリの作り方</li>
+              <li>GitHub への保管・サーバーとドメインの準備</li>
+              <li>公開して、実際に使えるところまで</li>
+              <li>やり方を教えながら進めるので、<strong>2本目からは自分でできる</strong>ように</li>
+            </ul>
+            <p class="small">こんな方に：アプリを作るのも公開するのも初めて。やり方を身につけたい。</p>
+            <a href="#contact" class="btn btn--primary btn--block">申し込む・料金を聞く</a>
+          </div>
+        </div>
+        <p class="small support-note">※ サーバー・ドメインの利用料は、各社にお支払いいただく別料金です。</p>
+      </div>
+    </section>
+
     <!-- Compare -->
-    <section class="section section--alt" id="compare">
+    <section class="section" id="compare">
       <div class="container container--narrow">
         <div class="section__head">
           <p class="section__eyebrow">COMPARE</p>
@@ -235,7 +277,7 @@
     </section>
 
     <!-- Security -->
-    <section class="section" id="security">
+    <section class="section section--alt" id="security">
       <div class="container">
         <div class="section__head">
           <p class="section__eyebrow">SAFETY</p>
@@ -262,7 +304,7 @@
     </section>
 
     <!-- FAQ -->
-    <section class="section section--alt" id="faq">
+    <section class="section" id="faq">
       <div class="container container--narrow">
         <div class="section__head">
           <p class="section__eyebrow">FAQ</p>
@@ -311,7 +353,7 @@
         <div class="section__head">
           <p class="section__eyebrow">CONTACT</p>
           <h2 class="section__title">利用申請・お問い合わせ</h2>
-          <p class="section__desc">「おまかせ公開プラン」のお申し込み・ご質問はこちらから。<br><span class="small">※ 基本プラン（無料）の設定方法についての個別サポートは行っていません。ページ下の各利用ガイドをご覧ください。</span></p>
+          <p class="section__desc">有料サポート（初期設定のみ／完全コンサルティング）・「おまかせ公開プラン」のお申し込み・ご質問はこちらから。<br><span class="small">※ 基本プラン（無料）の設定方法についての個別サポートは行っていません。ページ下の各利用ガイドをご覧ください。</span></p>
         </div>
 
         {% with messages = get_flashed_messages(with_categories=true) %}
@@ -333,7 +375,7 @@
             <input type="email" name="email" required maxlength="200" autocomplete="email">
           </label>
           <label><span class="form__label">内容 <span class="req">必須</span></span>
-            <textarea name="message" rows="6" required maxlength="5000" placeholder="例：おまかせ公開プランについて詳しく知りたいです"></textarea>
+            <textarea name="message" rows="6" required maxlength="5000" placeholder="例：完全コンサルティングプランの料金と進め方を知りたいです"></textarea>
           </label>
           <button type="submit" class="btn btn--primary btn--block">送信する</button>
         </form>
@@ -348,6 +390,7 @@
         <a href="#how">使い方</a>
         <a href="#features">できること</a>
         <a href="#plans">プラン</a>
+        <a href="#support">有料サポート</a>
         <a href="{{ url_for('guide_github') }}">GitHubの登録方法</a>
         <a href="{{ url_for('guide_xserver') }}">エックスサーバーVPSの登録方法</a>
         <a href="{{ url_for('guide_conoha') }}">ConoHa VPSの登録方法</a>
