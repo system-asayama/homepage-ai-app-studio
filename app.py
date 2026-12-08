@@ -4,9 +4,12 @@ import logging
 from flask import Flask, render_template, request, redirect, url_for, flash
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-change-me")
+app.secret_key = os.environ.get("SECRET_KEY") or "dev-secret-change-me"
 
 DATABASE_URL = os.environ.get("DATABASE_URL")
+# AI App Studio 本体の URL（例: https://studio.example.com）。
+# 設定すると「無料で登録」「ログイン」ボタンが本体の登録・ログイン画面へ飛ぶ。
+AAS_URL = os.environ.get("AAS_URL", "").rstrip("/")
 log = logging.getLogger(__name__)
 
 
@@ -43,6 +46,16 @@ def save_inquiry(name, email, company, message):
     except Exception:
         log.exception("問い合わせの保存に失敗しました")
         return False
+
+
+@app.context_processor
+def inject_links():
+    if AAS_URL:
+        return {
+            "register_url": AAS_URL + "/log-analysis/register",
+            "login_url": AAS_URL + "/log-analysis/login",
+        }
+    return {"register_url": "#contact", "login_url": None}
 
 
 @app.route("/")
