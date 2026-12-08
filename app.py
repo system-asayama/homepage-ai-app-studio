@@ -48,14 +48,24 @@ def save_inquiry(name, email, company, message):
         return False
 
 
+XSERVER_AFF_URL = "https://px.a8.net/svt/ejp?a8mat=4BILSZ+GDF5O2+CO4+25FF82"
+XSERVER_AFF_PIXEL = "https://www13.a8.net/0.gif?a8mat=4BILSZ+GDF5O2+CO4+25FF82"
+
+
 @app.context_processor
 def inject_links():
+    links = {
+        # エックスサーバーVPS のアフィリエイト（A8.net）
+        "xserver_aff_url": XSERVER_AFF_URL,
+        "xserver_aff_pixel": XSERVER_AFF_PIXEL,
+    }
     if AAS_URL:
-        return {
-            "register_url": AAS_URL + "/log-analysis/register",
-            "login_url": AAS_URL + "/log-analysis/login",
-        }
-    return {"register_url": "#contact", "login_url": None}
+        links["register_url"] = AAS_URL + "/log-analysis/register"
+        links["login_url"] = AAS_URL + "/log-analysis/login"
+    else:
+        links["register_url"] = "#contact"
+        links["login_url"] = None
+    return links
 
 
 @app.route("/")
