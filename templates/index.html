@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI App Studio｜作ったアプリを、かんたんにインターネットに。むずかしい設定はぜんぶ自動。</title>
-  <meta name="description" content="AI App Studio（AIアプリスタジオ）は、作ったアプリをかんたんにインターネットに公開できるサービスです。借りたサーバーの情報を入れるだけで、むずかしい設定はすべて自動。パソコンに詳しくない方でも公開できます。">
+  <meta name="description" content="AI App Studio（AIアプリスタジオ）は、作ったアプリをかんたんにインターネットに公開できるサービスです。用意したサーバーとドメインの情報を入れるだけで、むずかしい設定はすべて自動。パソコンに詳しくない方でも公開できます。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -37,8 +37,8 @@
           <p class="hero__eyebrow">AIアプリスタジオ</p>
           <h1 class="hero__title"><span class="nw">作ったアプリを、</span><br><span class="nw">インターネットに。</span><br><span class="grad"><span class="nw">むずかしい設定は、</span><span class="nw">ぜんぶ自動。</span></span></h1>
           <p class="hero__lead">
-            借りたサーバーの情報を入れるだけ。<br>
-            むずかしい設定はAI App Studioがぜんぶ自動でやるので、<br class="pc-only">あなたのアプリにURLができて、誰でも使えるようになります。
+            用意するのは、サーバーとドメインだけ。<br>
+            むずかしい設定はAI App Studioがぜんぶ自動でやるので、<br class="pc-only">あなたのドメインで、すぐにアプリを公開できます。
           </p>
           <div class="hero__cta">
             <a href="{{ register_url }}" class="btn btn--primary">無料で登録する</a>
@@ -55,7 +55,7 @@
               <div class="mock__head">
                 <strong>📱 お店の予約アプリ</strong>
               </div>
-              <div class="demo__server">🖥 公開先：わたしのサーバー（VPS）</div>
+              <div class="demo__server">🖥 サーバー：わたしのVPS　🌐 ドメイン：my-shop.jp</div>
               <div class="bigbtn">🚀 自動で公開する</div>
               <ul class="checklist">
                 <li><span class="dot dot--ok"></span>サーバーの設定… 自動で完了</li>
@@ -64,7 +64,7 @@
               </ul>
               <div class="done">
                 <p class="done__title">🎉 公開しました！</p>
-                <p class="done__url">https://yoyaku.example.app</p>
+                <p class="done__url">https://yoyaku.my-shop.jp</p>
                 <p class="done__sub">このURLを送れば、誰でも使えます</p>
               </div>
             </div>
@@ -100,25 +100,26 @@
         <ol class="steps steps--4">
           <li class="step reveal">
             <span class="step__num">1</span>
-            <h3>登録して、GitHubとつなぐ</h3>
-            <p>メールアドレスで登録したら、アプリの保管場所「GitHub（ギットハブ）」とつなぎます。画面の案内どおりにボタンを押すだけです。</p>
+            <h3>サーバーとドメインを用意</h3>
+            <p>エックスサーバーVPS・ConoHa VPS・さくらのVPSなどでサーバーを借り、公開に使うドメイン（例：my-shop.jp）を取得します。</p>
           </li>
           <li class="step reveal">
             <span class="step__num">2</span>
-            <h3>借りたサーバーを登録</h3>
-            <p>エックスサーバーVPS・ConoHa VPS・さくらのVPSなどで借りたサーバーの、IPアドレスとパスワードを入れるだけ。</p>
+            <h3>登録して、GitHubとサーバーをつなぐ</h3>
+            <p>AI App Studioに登録し、アプリの保管場所「GitHub（ギットハブ）」とつなぎます。サーバーはIPアドレスとパスワードを入れるだけ。</p>
           </li>
           <li class="step reveal">
             <span class="step__num">3</span>
             <h3>アプリを選んで「自動で公開」</h3>
-            <p>公開したいアプリと、公開先のサーバーを選んでボタンを押します。むずかしい設定は全部自動です。</p>
+            <p>公開したいアプリ・サーバー・ドメインを選んでボタンを押します。むずかしい設定は全部自動です。</p>
           </li>
           <li class="step reveal">
             <span class="step__num">4</span>
-            <h3>URLができたら完成</h3>
-            <p>しばらく待つと公開完了。自分のドメインを登録しておけば、鍵マーク付きのURLで公開されます。そのURLを送れば、誰でも使えます。</p>
+            <h3>鍵マーク付きのURLで完成</h3>
+            <p>しばらく待つと、あなたのドメインで、鍵マーク付きの安全なURLとして公開されます。そのURLを送れば、誰でも使えます。</p>
           </li>
         </ol>
+        <p class="steps__note">💡 ドメインをサーバーにつなぐ設定は、ドメインの管理画面でサーバーのIPアドレスを登録するだけ。Cloudflare（無料）とつなげば、これも自動になります。</p>
         <p class="steps__note">💡 アプリを直したときも、GitHubの中身を新しくするだけで、公開中のアプリも自動で最新になります。</p>
       </div>
     </section>
@@ -134,12 +135,12 @@
           <article class="card reveal">
             <div class="card__icon">🪄</div>
             <h3>サーバーの設定は全部自動</h3>
-            <p>本来は専門知識が必要なサーバーの設定を、すべて自動で行います。入力するのはIPアドレスとパスワードだけ。</p>
+            <p>本来は専門知識が必要なサーバーの設定を、すべて自動で行います。サーバーについて入力するのはIPアドレスとパスワードだけ。</p>
           </article>
           <article class="card reveal">
             <div class="card__icon">🔒</div>
             <h3>安全なURLも自動で</h3>
-            <p>自分のドメイン（URL）を登録すれば、ブラウザに鍵マークがつく安全な通信の設定も自動。むずかしい手続きはいりません。</p>
+            <p>用意したドメインで、ブラウザに鍵マークがつく安全な通信の設定も自動。むずかしい手続きはいりません。</p>
           </article>
           <article class="card reveal">
             <div class="card__icon">🔄</div>
@@ -175,23 +176,24 @@
         <div class="plans">
           <div class="plan reveal">
             <p class="plan__tag">基本</p>
-            <h3>自分のサーバーに公開</h3>
-            <p class="plan__lead">借りたサーバーを登録して公開します。</p>
+            <h3>自分のサーバー・ドメインで公開</h3>
+            <p class="plan__lead">サーバーとドメインはご自身で用意します。</p>
             <ul>
               <li>エックスサーバーVPS・ConoHa VPS・さくらのVPS などに対応</li>
-              <li>IPアドレスとパスワードを入れるだけ</li>
-              <li>サーバーの設定は全部自動</li>
+              <li>好きなドメインで公開できる</li>
+              <li>サーバーはIPアドレスとパスワードを入れるだけ</li>
+              <li>サーバーの設定・鍵マークは全部自動</li>
             </ul>
             <a href="{{ register_url }}" class="btn btn--primary btn--block">無料で登録する</a>
           </div>
           <div class="plan plan--accent reveal">
             <p class="plan__tag">別プラン</p>
             <h3>おまかせ公開プラン</h3>
-            <p class="plan__lead">サーバーを借りるのも面倒、という方に。</p>
+            <p class="plan__lead">サーバーもドメインも用意したくない、という方に。</p>
             <ul>
-              <li>サーバーの契約・登録がいらない</li>
+              <li>サーバー・ドメインの用意がいらない</li>
               <li>運営が用意した場所に、ボタンひとつで公開</li>
-              <li>URLも自動で用意</li>
+              <li>URL（アプリ名.運営のドメイン）も自動で用意</li>
             </ul>
             <a href="#contact" class="btn btn--ghost btn--block">プランについて問い合わせる</a>
           </div>
@@ -220,7 +222,7 @@
           <div class="compare__col compare__col--accent">
             <h3>AI App Studio</h3>
             <ul>
-              <li>借りたサーバーの情報を入れるだけ</li>
+              <li>サーバーとドメインの情報を入れるだけ</li>
               <li>専門的な設定は全部自動</li>
               <li>鍵マークの手続きも自動</li>
               <li>動かない原因はAIが説明</li>
@@ -267,7 +269,7 @@
         <div class="faq">
           <details class="faq__item">
             <summary>パソコンやプログラミングに詳しくなくても使えますか？</summary>
-            <p>はい。むずかしい設定はすべてAI App Studioが行います。入力するのはサーバーのIPアドレスとパスワードくらいで、あとは画面の案内にそってボタンを押していくだけです。</p>
+            <p>はい。むずかしい設定はすべてAI App Studioが行います。入力するのはサーバーのIPアドレスとパスワード、使うドメインくらいで、あとは画面の案内にそってボタンを押していくだけです。</p>
           </details>
           <details class="faq__item">
             <summary>GitHub（ギットハブ）って何ですか？</summary>
@@ -282,12 +284,12 @@
             <p>新しくしたアプリが動かないときは、自動で前の状態に戻ります。原因はAIがわかりやすく説明するので、それを見ながら直せます。</p>
           </details>
           <details class="faq__item">
-            <summary>サーバーはどこで借りればいいですか？</summary>
-            <p>エックスサーバーVPS・ConoHa VPS・さくらのVPS などの「VPS（仮想専用サーバー）」に対応しています。借りたときに決めたIPアドレスとパスワードを登録するだけで使えます。</p>
+            <summary>サーバーとドメインは、どこで用意すればいいですか？</summary>
+            <p>サーバーは、エックスサーバーVPS・ConoHa VPS・さくらのVPS などの「VPS（仮想専用サーバー）」に対応しています。ドメインは、エックスサーバードメインやお名前.com など、お好きな会社で取得したものを使えます。</p>
           </details>
           <details class="faq__item">
-            <summary>サーバーを借りずに公開することはできますか？</summary>
-            <p>別プランの「おまかせ公開プラン」なら、運営が用意した場所に公開できるので、サーバーを借りる必要はありません。ご希望の方は下のフォームからお問い合わせください。</p>
+            <summary>サーバーやドメインを用意せずに公開することはできますか？</summary>
+            <p>別プランの「おまかせ公開プラン」なら、運営が用意した場所とドメインに公開できるので、サーバーやドメインを用意する必要はありません。ご希望の方は下のフォームからお問い合わせください。</p>
           </details>
           <details class="faq__item">
             <summary>AIの機能にお金はかかりますか？</summary>
