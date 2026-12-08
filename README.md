@@ -16,4 +16,4 @@ docker compose up --build
 
 ## 環境変数
 - `SECRET_KEY` … 本番では必ず設定してください
-- `AAS_URL` … AI App Studio 本体の URL（例: `https://studio.example.com`）。設定すると「無料で登録」「ログイン」ボタンが本体の `/log-analysis/register`・`/log-analysis/login` に飛びます。未設定時はページ内の利用申請フォームへ飛びます
+- `AAS_URL` … AI App Studio 本体の URL（既定: `https://ai-app-studio.jp`）。「無料で登録」「ログイン」ボタンが本体の `/log-analysis/register`・`/log-analysis/login` に飛びます
