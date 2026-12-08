@@ -36,6 +36,7 @@
       <div class="hero__bg" aria-hidden="true"></div>
       <div class="container hero__grid">
         <div>
+          {% if monitor_slots_left > 0 %}<a href="#monitor" class="hero__campaign">🎁 先着10名・無料モニター募集中（残り{{ monitor_slots_left }}名）→</a>{% endif %}
           <p class="hero__eyebrow">AIアプリスタジオ</p>
           <h1 class="hero__title"><span class="nw">作ったアプリを、</span><br><span class="nw">インターネットに。</span><br><span class="grad"><span class="nw">むずかしい設定は、</span><span class="nw">ぜんぶ自動。</span></span></h1>
           <p class="hero__lead">
@@ -206,6 +207,36 @@
       </div>
     </section>
 
+    <!-- Monitor campaign -->
+    <section class="section section--tight" id="monitor">
+      <div class="container container--narrow">
+        <div class="monitor reveal">
+          <p class="monitor__tag">{% if monitor_slots_left > 0 %}先着10名・残り{{ monitor_slots_left }}名{% else %}受付終了{% endif %}</p>
+          <h2 class="monitor__title"><span class="nw">アプリ1本完成まで、</span><span class="nw">完全コンサルティングを</span><span class="nw"><span class="grad">無料</span>で。</span></h2>
+          <p class="monitor__lead">通常 <s>50,000円〜</s> の「アプリ1本完成まで 完全コンサルティングプラン」を、<strong>レビューにご協力いただける方限定</strong>で、先着10名さまに無料で提供します。</p>
+          <ul class="monitor__list">
+            <li>作りたいアプリを一緒に決めるところから、公開して使えるところまで</li>
+            <li>やり方を教えながら進めるので、2本目からは自分でできるように</li>
+            <li>サーバー・ドメインの準備（初期設定）も込み</li>
+          </ul>
+          <div class="monitor__cond">
+            <p class="monitor__cond-title">ご応募の条件</p>
+            <ul>
+              <li>完成後に、使ってみた感想（レビュー）を書いていただける方</li>
+              <li>作るアプリの内容は、はじめにご相談して決めます（決めた内容のアプリが完成するまでが対象です）</li>
+              <li>サーバー・ドメインの利用料は、ご自身でのお支払いになります</li>
+            </ul>
+            <p class="small">※ レビューは、良い点も気になった点も、感じたままに書いてください。評価の内容を条件にすることはありません。<br>※ いただいたレビューは、無料モニターとして提供を受けた方の感想であることを明記して、このサイトなどでご紹介させていただくことがあります。<br>※ 定員になり次第、受付を終了します。</p>
+          </div>
+          {% if monitor_slots_left > 0 %}
+          <a href="{{ url_for('index', apply='monitor') }}#contact" class="btn btn--primary btn--block">無料モニターに応募する</a>
+          {% else %}
+          <p class="monitor__closed">無料モニターの受付は終了しました。たくさんのご応募ありがとうございました。<br><a href="#support">有料の完全コンサルティングプラン</a>は引き続きお申し込みいただけます。</p>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
     <!-- Support -->
     <section class="section section--alt" id="support">
       <div class="container container--narrow">
@@ -362,7 +393,7 @@
         <div class="section__head">
           <p class="section__eyebrow">CONTACT</p>
           <h2 class="section__title">利用申請・お問い合わせ</h2>
-          <p class="section__desc">有料サポート（初期設定のみ／完全コンサルティング）・「おまかせ公開プラン」のお申し込み・ご質問はこちらから。<br><span class="small">※ 基本プラン（無料）の設定方法についての個別サポートは行っていません。ページ下の各利用ガイドをご覧ください。</span></p>
+          <p class="section__desc">無料モニターへの応募、有料サポート（初期設定のみ／完全コンサルティング）・「おまかせ公開プラン」のお申し込み・ご質問はこちらから。<br><span class="small">※ 基本プラン（無料）の設定方法についての個別サポートは行っていません。ページ下の各利用ガイドをご覧ください。</span></p>
         </div>
 
         {% with messages = get_flashed_messages(with_categories=true) %}
@@ -384,7 +415,7 @@
             <input type="email" name="email" required maxlength="200" autocomplete="email">
           </label>
           <label><span class="form__label">内容 <span class="req">必須</span></span>
-            <textarea name="message" rows="6" required maxlength="5000" placeholder="例：完全コンサルティングプランの料金と進め方を知りたいです"></textarea>
+            <textarea name="message" rows="6" required maxlength="5000" placeholder="例：完全コンサルティングプランの料金と進め方を知りたいです">{{ prefill_message }}</textarea>
           </label>
           <button type="submit" class="btn btn--primary btn--block">送信する</button>
         </form>
