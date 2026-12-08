@@ -1,6 +1,76 @@
-from flask import Flask
+import os
+import logging
+
+from flask import Flask, render_template, request, redirect, url_for, flash
+
 app = Flask(__name__)
+app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-change-me")
+
+DATABASE_URL = os.environ.get("DATABASE_URL")
+log = logging.getLogger(__name__)
+
+
+def _db():
+    import psycopg2
+
+    return psycopg2.connect(DATABASE_URL, connect_timeout=5)
+
+
+def save_inquiry(name, email, company, message):
+    """お問い合わせを DB に保存する。DB が無い環境ではログに残すだけ。"""
+    if not DATABASE_URL:
+        log.warning("DATABASE_URL 未設定のため問い合わせをログのみに記録: %s <%s>", name, email)
+        return True
+    try:
+        with _db() as conn, conn.cursor() as cur:
+            cur.execute(
+                """
+                CREATE TABLE IF NOT EXISTS inquiries (
+                    id SERIAL PRIMARY KEY,
+                    name TEXT NOT NULL,
+                    email TEXT NOT NULL,
+                    company TEXT,
+                    message TEXT NOT NULL,
+                    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+                )
+                """
+            )
+            cur.execute(
+                "INSERT INTO inquiries (name, email, company, message) VALUES (%s, %s, %s, %s)",
+                (name, email, company, message),
+            )
+        return True
+    except Exception:
+        log.exception("問い合わせの保存に失敗しました")
+        return False
+
 
 @app.route("/")
 def index():
-    return "<h1>🐳 homepage-ai-app-studio</h1><p>Compose: web + db</p>"
+    return render_template("index.html")
+
+
+@app.route("/contact", methods=["POST"])
+def contact():
+    name = request.form.get("name", "").strip()
+    email = request.form.get("email", "").strip()
+    company = request.form.get("company", "").strip()
+    message = request.form.get("message", "").strip()
+
+    if not name or not email or "@" not in email or not message:
+        flash("お名前・メールアドレス・お問い合わせ内容を正しく入力してください。", "error")
+        return redirect(url_for("index") + "#contact")
+    if len(name) > 100 or len(email) > 200 or len(company) > 200 or len(message) > 5000:
+        flash("入力が長すぎます。", "error")
+        return redirect(url_for("index") + "#contact")
+
+    if save_inquiry(name, email, company, message):
+        flash("お問い合わせありがとうございます。2営業日以内にご連絡いたします。", "success")
+    else:
+        flash("送信に失敗しました。時間をおいて再度お試しください。", "error")
+    return redirect(url_for("index") + "#contact")
+
+
+@app.route("/healthz")
+def healthz():
+    return "ok"

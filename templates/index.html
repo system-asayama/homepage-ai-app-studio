@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI App Studio｜AIで、業務をアプリに。</title>
+  <meta name="description" content="AI App Studio は、生成AIを活用した業務アプリの企画・開発・運用までをワンストップで支援するスタジオです。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#top" class="logo"><span class="logo__mark">◆</span> AI App Studio</a>
+      <button class="nav-toggle" aria-label="メニュー" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav">
+        <a href="#services">サービス</a>
+        <a href="#strengths">強み</a>
+        <a href="#works">導入事例</a>
+        <a href="#flow">開発の流れ</a>
+        <a href="#faq">よくある質問</a>
+        <a href="#contact" class="btn btn--small">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <p class="hero__eyebrow">Generative AI × App Development</p>
+        <h1 class="hero__title">AIで、<br>業務を<span class="grad">アプリ</span>に。</h1>
+        <p class="hero__lead">
+          「この作業、もっと楽にならないか」を、動くアプリで解決します。<br>
+          企画から開発・運用まで、生成AIを活用した業務アプリをスピーディーにお届けします。
+        </p>
+        <div class="hero__cta">
+          <a href="#contact" class="btn btn--primary">無料で相談する</a>
+          <a href="#services" class="btn btn--ghost">サービスを見る</a>
+        </div>
+        <ul class="hero__stats">
+          <li><strong>最短2週間</strong><span>でプロトタイプ</span></li>
+          <li><strong>ワンストップ</strong><span>企画〜運用まで</span></li>
+          <li><strong>伴走型</strong><span>導入後も改善</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section__head">
+          <p class="section__eyebrow">SERVICES</p>
+          <h2 class="section__title">サービス</h2>
+          <p class="section__desc">業務の課題に合わせて、必要なものだけを組み合わせてご提案します。</p>
+        </div>
+        <div class="cards">
+          <article class="card reveal">
+            <div class="card__icon">💡</div>
+            <h3>AI活用コンサルティング</h3>
+            <p>業務フローをヒアリングし、AIで効率化できるポイントを洗い出します。費用対効果まで含めた導入計画をご提案します。</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">🛠️</div>
+            <h3>業務アプリ開発</h3>
+            <p>Web・スマホで使える業務アプリを開発。既存システムやクラウドサービスとの連携にも対応します。</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">🤖</div>
+            <h3>生成AI・チャットボット</h3>
+            <p>社内文書を学習したQ&amp;Aボット、書類の自動読み取り、文章作成支援など、生成AIを業務に組み込みます。</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">🔄</div>
+            <h3>業務自動化</h3>
+            <p>データ入力・転記・集計・レポート作成などの定型作業を自動化し、人が本来の仕事に集中できる環境をつくります。</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">☁️</div>
+            <h3>インフラ・運用保守</h3>
+            <p>サーバー構築からデプロイ自動化、監視、障害対応まで。作って終わりにせず、安定稼働を支えます。</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">📈</div>
+            <h3>改善・内製化支援</h3>
+            <p>利用データをもとに継続的に改善。社内で運用・改修できるよう、ノウハウの共有や研修も行います。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Strengths -->
+    <section class="section section--alt" id="strengths">
+      <div class="container">
+        <div class="section__head">
+          <p class="section__eyebrow">STRENGTHS</p>
+          <h2 class="section__title">選ばれる理由</h2>
+        </div>
+        <div class="strengths">
+          <div class="strength reveal">
+            <span class="strength__num">01</span>
+            <div>
+              <h3>スピード開発</h3>
+              <p>AIを活用した開発プロセスで、要件定義から最短2週間で実際に触れるプロトタイプをお見せします。早く触って、早く直す。</p>
+            </div>
+          </div>
+          <div class="strength reveal">
+            <span class="strength__num">02</span>
+            <div>
+              <h3>現場目線の設計</h3>
+              <p>ITに詳しくない方でも迷わず使える画面設計を大切にしています。導入後に「使われない」アプリはつくりません。</p>
+            </div>
+          </div>
+          <div class="strength reveal">
+            <span class="strength__num">03</span>
+            <div>
+              <h3>小さく始めて大きく育てる</h3>
+              <p>まずは一つの業務から。効果を確認しながら段階的に機能を広げるので、初期投資を抑えて導入できます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Works -->
+    <section class="section" id="works">
+      <div class="container">
+        <div class="section__head">
+          <p class="section__eyebrow">USE CASES</p>
+          <h2 class="section__title">導入イメージ</h2>
+          <p class="section__desc">さまざまな業種・業務でご活用いただけます。</p>
+        </div>
+        <div class="works">
+          <article class="work reveal">
+            <span class="tag">会計・経理</span>
+            <h3>領収書の読み取り・仕訳の自動化</h3>
+            <p>スマホで撮影した領収書をAIが読み取り、仕訳候補を自動作成。入力作業の手間を大幅に削減します。</p>
+          </article>
+          <article class="work reveal">
+            <span class="tag">介護・福祉</span>
+            <h3>ケア記録・申し送りのデジタル化</h3>
+            <p>バイタルや食事・入浴などの記録をタブレットで簡単入力。申し送りや帳票作成の負担を軽減します。</p>
+          </article>
+          <article class="work reveal">
+            <span class="tag">店舗・サービス</span>
+            <h3>予約管理と顧客対応の効率化</h3>
+            <p>予約受付から顧客情報管理、よくある問い合わせへのAI自動応答まで、一つのアプリで完結させます。</p>
+          </article>
+          <article class="work reveal">
+            <span class="tag">士業・バックオフィス</span>
+            <h3>書類整理・ナレッジ検索</h3>
+            <p>大量の書類や過去資料をAIが整理。必要な情報を自然な言葉で検索できるようにします。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flow -->
+    <section class="section section--alt" id="flow">
+      <div class="container">
+        <div class="section__head">
+          <p class="section__eyebrow">FLOW</p>
+          <h2 class="section__title">開発の流れ</h2>
+        </div>
+        <ol class="flow">
+          <li class="flow__step reveal"><span class="flow__num">1</span><h3>無料相談</h3><p>課題やご要望をお聞かせください。オンラインでも対応します。</p></li>
+          <li class="flow__step reveal"><span class="flow__num">2</span><h3>ご提案・お見積り</h3><p>解決策・スケジュール・費用を分かりやすくご提示します。</p></li>
+          <li class="flow__step reveal"><span class="flow__num">3</span><h3>プロトタイプ</h3><p>実際に動く試作品で、使い勝手を確認していただきます。</p></li>
+          <li class="flow__step reveal"><span class="flow__num">4</span><h3>開発・導入</h3><p>フィードバックを反映して本開発。操作説明もお任せください。</p></li>
+          <li class="flow__step reveal"><span class="flow__num">5</span><h3>運用・改善</h3><p>導入後も保守と改善提案で、継続的にサポートします。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <div class="section__head">
+          <p class="section__eyebrow">FAQ</p>
+          <h2 class="section__title">よくある質問</h2>
+        </div>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>ITに詳しくなくても相談できますか？</summary>
+            <p>はい、もちろんです。「何に困っているか」をお聞かせいただければ、専門用語を使わずに解決策をご提案します。</p>
+          </details>
+          <details class="faq__item">
+            <summary>費用はどのくらいかかりますか？</summary>
+            <p>規模や機能によって異なります。まずは小さく始められるプランもご用意していますので、ご予算に合わせてご相談ください。お見積りは無料です。</p>
+          </details>
+          <details class="faq__item">
+            <summary>既存のシステムと連携できますか？</summary>
+            <p>会計ソフトやクラウドサービスなど、APIを持つ多くのシステムと連携可能です。連携可否は事前に調査してお伝えします。</p>
+          </details>
+          <details class="faq__item">
+            <summary>社内のデータをAIに使っても安全ですか？</summary>
+            <p>データの取り扱い方針を事前に取り決め、学習に利用されない設定や社内環境での運用など、セキュリティに配慮した構成をご提案します。</p>
+          </details>
+          <details class="faq__item">
+            <summary>導入後のサポートはありますか？</summary>
+            <p>保守・運用プランをご用意しています。不具合対応だけでなく、使い方のご相談や機能追加のご提案も行います。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section--contact" id="contact">
+      <div class="container container--narrow">
+        <div class="section__head">
+          <p class="section__eyebrow">CONTACT</p>
+          <h2 class="section__title">お問い合わせ</h2>
+          <p class="section__desc">ご相談・お見積りは無料です。お気軽にお問い合わせください。</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% for category, message in messages %}
+            <div class="alert alert--{{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endwith %}
+
+        <form class="form" action="{{ url_for('contact') }}" method="post">
+          <div class="form__row">
+            <label><span class="form__label">お名前 <span class="req">必須</span></span>
+              <input type="text" name="name" required maxlength="100" autocomplete="name">
+            </label>
+            <label><span class="form__label">会社名</span>
+              <input type="text" name="company" maxlength="200" autocomplete="organization">
+            </label>
+          </div>
+          <label><span class="form__label">メールアドレス <span class="req">必須</span></span>
+            <input type="email" name="email" required maxlength="200" autocomplete="email">
+          </label>
+          <label><span class="form__label">お問い合わせ内容 <span class="req">必須</span></span>
+            <textarea name="message" rows="6" required maxlength="5000" placeholder="ご相談内容、お困りの業務などをご記入ください"></textarea>
+          </label>
+          <button type="submit" class="btn btn--primary btn--block">送信する</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#top" class="logo logo--light"><span class="logo__mark">◆</span> AI App Studio</a>
+      <nav class="footer__nav">
+        <a href="#services">サービス</a>
+        <a href="#works">導入事例</a>
+        <a href="#flow">開発の流れ</a>
+        <a href="#contact">お問い合わせ</a>
+      </nav>
+      <p class="footer__copy">&copy; <span id="year"></span> AI App Studio. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
