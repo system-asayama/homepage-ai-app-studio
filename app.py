@@ -7,9 +7,9 @@ app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY") or "dev-secret-change-me"
 
 DATABASE_URL = os.environ.get("DATABASE_URL")
-# AI App Studio 本体の URL（例: https://studio.example.com）。
-# 設定すると「無料で登録」「ログイン」ボタンが本体の登録・ログイン画面へ飛ぶ。
-AAS_URL = os.environ.get("AAS_URL", "").rstrip("/")
+# AI App Studio 本体の URL（既定: https://ai-app-studio.jp）。
+# 「無料で登録」「ログイン」ボタンはここの登録・ログイン画面へ飛ぶ。
+AAS_URL = (os.environ.get("AAS_URL") or "https://ai-app-studio.jp").rstrip("/")
 log = logging.getLogger(__name__)
 
 
