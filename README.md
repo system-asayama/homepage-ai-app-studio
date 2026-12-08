@@ -8,6 +8,7 @@ AI App Studio（自分のサーバー・ドメインにアプリをかんたん�
 - `templates/guide_github.html` … GitHubの登録方法（`/guide/github`）
 - `templates/guide_xserver.html` … エックスサーバーVPSの登録方法（`/guide/xserver`）
 - `templates/guide_conoha.html` … ConoHa VPSの登録方法（`/guide/conoha`）
+- `templates/guide_ai.html` … Claude・Claude Code・ChatGPT とのつなぎ方（`/guide/ai-tools`）
 - `templates/_guide_domain.html` … ドメインをサーバーにつなぐ手順（各ガイド共通）
 - `templates/index.html` … トップページ（お悩み・使い方4ステップ・できること・プラン・比較・安全への取り組み・FAQ・お問い合わせフォーム）
 - `static/` … CSS / JS

@@ -1,0 +1,217 @@
+{% extends "guide_base.html" %}
+{% block title %}Claude・Claude Code・ChatGPT とのつなぎ方{% endblock %}
+{% block description %}AI App Studio を、Claude（claude.ai・Claude Desktop）、Claude Code、ChatGPT とつなぐ方法を、はじめての方向けにやさしく説明します。つなぐと、AIに話しかけるだけでアプリの公開やエラーの調査を頼めます。{% endblock %}
+{% block content %}
+    <section class="guide-hero">
+      <div class="container container--narrow">
+        <p class="crumb"><a href="{{ url_for('index') }}">トップ</a> › 利用ガイド</p>
+        <p class="section__eyebrow">GUIDE</p>
+        <h1 class="guide-hero__title">Claude・Claude Code・ChatGPT とのつなぎ方</h1>
+        <p class="guide-hero__lead">
+          ふだん使っている AI と AI App Studio をつなぐと、<br class="pc-only">
+          「このアプリを公開して」「エラーの原因を調べて」と<strong>話しかけるだけ</strong>で、AI が AI App Studio を操作してくれます。
+        </p>
+        <ul class="guide-meta">
+          <li>⏱ かかる時間：<strong>約5分</strong></li>
+          <li>💴 追加料金：<strong>なし</strong>（お使いの AI のプランの範囲内）</li>
+          <li>🔑 用意するもの：<strong>AI App Studio のアカウント</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container container--narrow guide">
+      <nav class="toc" aria-label="もくじ">
+        <p class="toc__title">📑 もくじ</p>
+        <ol>
+          <li><a href="#what">つなぐと何ができる？</a></li>
+          <li><a href="#key">接続キーを発行する（共通）</a></li>
+          <li><a href="#claude">Claude（claude.ai・スマホ・Claude Desktop）とつなぐ</a></li>
+          <li><a href="#claude-code">Claude Code とつなぐ</a></li>
+          <li><a href="#chatgpt">ChatGPT とつなぐ</a></li>
+          <li><a href="#try">話しかけてみる</a></li>
+          <li><a href="#safety">安全に使うために</a></li>
+          <li><a href="#trouble">困ったとき</a></li>
+        </ol>
+      </nav>
+
+      <section class="guide-sec" id="what">
+        <h2><span class="guide-sec__num">1</span>つなぐと何ができる？</h2>
+        <p>AI App Studio の画面を開かなくても、<strong>AI とのチャットの中から</strong>、次のようなことを頼めるようになります。</p>
+        <div class="flow-mini">
+          <span>💬 AIに話しかける</span><b>→</b><span>🤖 AIがAI App Studioを操作</span><b>→</b><span>✅ 結果を教えてくれる</span>
+        </div>
+        <ul class="plain-list">
+          <li>「○○のアプリ、ちゃんと動いてる？」 → 公開中のアプリの状態を確認</li>
+          <li>「エラーが出てるみたい。原因を調べて」 → 記録（ログ）を読んで原因を説明</li>
+          <li>「このアプリを公開して」 → 公開の操作を実行</li>
+        </ul>
+        <div class="tip">💡 AI の利用料は、<strong>すでに契約している AI のプランの中で完結</strong>します。AI App Studio につなぐことで、追加の AI 料金がかかることはありません。</div>
+        <p>つなぎ方は、どの AI でも次の2段階です。</p>
+        <ol class="plain-list">
+          <li>AI App Studio で<strong>「接続キー」</strong>を発行する</li>
+          <li>使っている AI に、その接続キーを登録する</li>
+        </ol>
+      </section>
+
+      <section class="guide-sec" id="key">
+        <h2><span class="guide-sec__num">2</span>接続キーを発行する（共通）</h2>
+        <ol class="gsteps">
+          <li class="gstep">
+            <h3>AI App Studio にログイン</h3>
+            <p>
+              <a class="btn btn--primary" href="{{ register_url }}">AI App Studio に無料で登録</a>
+              {% if login_url %}<a class="btn btn--ghost" href="{{ login_url }}">ログイン</a>{% endif %}
+            </p>
+          </li>
+          <li class="gstep">
+            <h3>「AIツールと繋ぐ(MCP)」を開く</h3>
+            <p>メニューの <span class="kbd">🔗 外部連携</span> → <span class="kbd">🔑 AIツールと繋ぐ(MCP)</span> を開きます。</p>
+          </li>
+          <li class="gstep">
+            <h3>「新しいトークンを発行する」に入力</h3>
+            <table class="terms">
+              <tr><th>項目</th><th>入れるもの</th></tr>
+              <tr><td>トークン名</td><td>どこで使うかわかる名前（例：<code>自分のClaude</code>、<code>会社のPC</code>）</td></tr>
+              <tr><td>権限スコープ</td><td>はじめは<strong>最初からチェックが入っているもの</strong>のままでOK。公開などの操作も頼みたいときは、必要なものだけ追加します</td></tr>
+              <tr><td>有効期限</td><td><strong>90日（推奨）</strong></td></tr>
+            </table>
+            <p><span class="kbd">トークンを発行</span> を押します。</p>
+          </li>
+          <li class="gstep">
+            <h3>表示された内容を、すぐにコピー</h3>
+            <p>発行すると、次のものが表示されます。<strong>この画面は1回しか表示されません。</strong>使う AI に合わせて、必要なものをコピーしておきます。</p>
+            <table class="terms">
+              <tr><th>表示されるもの</th><th>使う AI</th></tr>
+              <tr><td>トークン（接続キー）</td><td>Claude Code</td></tr>
+              <tr><td>claude.ai に登録するURL<br><span class="small">（接続キー入りのURL）</span></td><td>Claude（claude.ai・スマホ・Claude Desktop）、ChatGPT</td></tr>
+            </table>
+            <div class="warn">⚠️ 接続キーと、接続キー入りのURLは<strong>パスワードと同じ</strong>です。他人に教えたり、画面共有に映したりしないでください。コピーし忘れたときは、一覧で「失効」して、新しく発行し直してください。</div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="guide-sec" id="claude">
+        <h2><span class="guide-sec__num">3</span>Claude（claude.ai・スマホ・Claude Desktop）とつなぐ</h2>
+        <p>ブラウザの claude.ai、スマホの Claude アプリ、パソコンの Claude Desktop は、<strong>同じ方法</strong>でつなげます。一度登録すれば、同じアカウントのほかの画面でも使えます。</p>
+        <ol class="gsteps">
+          <li class="gstep">
+            <h3>「コネクタ」の設定を開く</h3>
+            <p>Claude の <span class="kbd">設定</span> → <span class="kbd">コネクタ</span> を開き、<span class="kbd">カスタムコネクタを追加</span> を押します。</p>
+          </li>
+          <li class="gstep">
+            <h3>名前とURLを入れて追加</h3>
+            <table class="terms">
+              <tr><th>項目</th><th>入れるもの</th></tr>
+              <tr><td>名前</td><td><code>AI App Studio</code> など、わかりやすい名前</td></tr>
+              <tr><td>リモートMCPサーバーURL</td><td>手順2でコピーした<strong>「claude.ai に登録するURL」をまるごと</strong>貼り付け</td></tr>
+              <tr><td>詳細設定（OAuth）</td><td><strong>空欄のまま</strong>でOK</td></tr>
+            </table>
+            <p><span class="kbd">追加</span> を押せば完了です。</p>
+          </li>
+          <li class="gstep">
+            <h3>チャットで使えるか確認</h3>
+            <p>新しいチャットを開き、入力欄の近くにある <span class="kbd">ツール</span>（またはコネクタ）のメニューで「AI App Studio」がオンになっていることを確認します。</p>
+          </li>
+        </ol>
+        <p class="small">※ カスタムコネクタは、Claude のプランによって使えない、または数に上限がある場合があります。</p>
+      </section>
+
+      <section class="guide-sec" id="claude-code">
+        <h2><span class="guide-sec__num">4</span>Claude Code とつなぐ</h2>
+        <p>Claude Code（パソコンの「ターミナル」で使う Claude）は、<strong>コマンドを1回実行するだけ</strong>でつなげます。</p>
+        <ol class="gsteps">
+          <li class="gstep">
+            <h3>ターミナルで次のコマンドを実行</h3>
+            <p><code>（発行した接続キー）</code> の部分を、手順2でコピーした<strong>トークン</strong>に置きかえて実行します。</p>
+            <pre class="code">claude mcp add --transport http ai-app-studio https://ai-app-studio.jp/log-analysis/mcp --header "Authorization: Bearer （発行した接続キー）"</pre>
+          </li>
+          <li class="gstep">
+            <h3>つながったか確認</h3>
+            <p>Claude Code を起動して <code>/mcp</code> と入力します。一覧に <strong>ai-app-studio</strong> が出て、つながっている表示になれば完了です。</p>
+          </li>
+        </ol>
+        <div class="tip">💡 Claude Code は、アプリを作るのが得意な AI です。Claude Code でアプリを作って GitHub に保管し、そのまま「AI App Studio で公開して」と頼む、という使い方もできます。</div>
+      </section>
+
+      <section class="guide-sec" id="chatgpt">
+        <h2><span class="guide-sec__num">5</span>ChatGPT とつなぐ</h2>
+        <p>ChatGPT では、<strong>有料プランの「開発者モード」</strong>を使ってつなぎます。</p>
+        <ol class="gsteps">
+          <li class="gstep">
+            <h3>開発者モードをオンにする</h3>
+            <p>ChatGPT の <span class="kbd">設定</span> → <span class="kbd">アプリとコネクタ</span>（Apps &amp; Connectors）→ <span class="kbd">詳細設定</span>（Advanced settings）を開き、<span class="kbd">開発者モード</span>（Developer mode）をオンにします。</p>
+          </li>
+          <li class="gstep">
+            <h3>コネクタを作成する</h3>
+            <p><span class="kbd">作成</span>（Create）を押して、次のように入力します。</p>
+            <table class="terms">
+              <tr><th>項目</th><th>入れるもの</th></tr>
+              <tr><td>名前</td><td><code>AI App Studio</code></td></tr>
+              <tr><td>MCPサーバーのURL</td><td>手順2でコピーした<strong>「claude.ai に登録するURL」</strong>（接続キー入りのURL）</td></tr>
+              <tr><td>認証</td><td><strong>認証なし</strong>（No authentication）</td></tr>
+            </table>
+            <p>注意書きを確認して、<span class="kbd">作成</span> を押します。</p>
+          </li>
+          <li class="gstep">
+            <h3>チャットで使う</h3>
+            <p>新しいチャットで、入力欄の <span class="kbd">＋</span> などから開発者モードの「AI App Studio」を選んでから話しかけます。</p>
+          </li>
+        </ol>
+        <div class="warn">⚠️ ChatGPT の開発者モードは、外部のツールに操作を任せる上級者向けの機能です。AI が操作を実行する前に確認が出たときは、内容をよく読んでから許可してください。</div>
+        <p class="small">※ ChatGPT の画面や機能の名前は、プランや時期によって変わることがあります。</p>
+      </section>
+
+      <section class="guide-sec" id="try">
+        <h2><span class="guide-sec__num">6</span>話しかけてみる</h2>
+        <p>つないだら、AI に次のように話しかけてみてください。</p>
+        <div class="prompts">
+          <p>💬 「AI App Studio に登録しているアプリの一覧を見せて」</p>
+          <p>💬 「my-shop のアプリ、ちゃんと動いているか確認して」</p>
+          <p>💬 「my-shop のエラーの記録を見て、原因と直し方を教えて」</p>
+        </div>
+        <div class="tip">💡 AI が AI App Studio の操作をするときは、多くの場合「このツールを使ってもいいですか？」と確認が出ます。内容を見て「許可」を押してください。</div>
+      </section>
+
+      <section class="guide-sec" id="safety">
+        <h2><span class="guide-sec__num">7</span>安全に使うために</h2>
+        <ul class="plain-list">
+          <li><strong>接続キーは、使う場所ごとに分けて発行</strong>しましょう（例：「自宅のPC」「会社のPC」）。どこかで漏れても、そのキーだけ止められます。</li>
+          <li>もう使わないキーや、漏れたかもしれないキーは、<span class="kbd">🔑 AIツールと繋ぐ(MCP)</span> の一覧で <strong>すぐに「失効」</strong>してください。</li>
+          <li>権限は<strong>必要なものだけ</strong>に。公開や削除のような「高」「重大」の権限は、使うときだけつけるのがおすすめです。</li>
+          <li>有効期限が切れたら、新しく発行して登録し直します。</li>
+        </ul>
+      </section>
+
+      <section class="guide-sec" id="trouble">
+        <h2><span class="guide-sec__num">8</span>困ったとき</h2>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>「トークンが無効または期限切れです」と出ます。</summary>
+            <p>接続キーが失効しているか、有効期限が切れています。新しく発行して、AI 側の登録を新しいキー（URL）に入れかえてください。コピーのときに、前後に余計な空白が入っていないかも確認してください。</p>
+          </details>
+          <details class="faq__item">
+            <summary>接続キーをコピーし忘れました。</summary>
+            <p>接続キーは発行直後の1回しか表示されません。一覧でそのキーを「失効」して、新しく発行してください。</p>
+          </details>
+          <details class="faq__item">
+            <summary>AI が「その操作はできません」と言います。</summary>
+            <p>接続キーに、その操作の権限（スコープ）がついていない可能性があります。権限を追加して発行し直すか、一覧から権限を変更してください。</p>
+          </details>
+          <details class="faq__item">
+            <summary>Claude に「カスタムコネクタを追加」が見つかりません。</summary>
+            <p>Claude のプランによっては、カスタムコネクタが使えないことがあります。プランを確認するか、Claude Code でつなぐ方法をお試しください。</p>
+          </details>
+          <details class="faq__item">
+            <summary>ChatGPT に「開発者モード」が見つかりません。</summary>
+            <p>開発者モードは、ChatGPT の有料プランで使える機能です。プランと、設定の「アプリとコネクタ」→「詳細設定」を確認してください。</p>
+          </details>
+        </div>
+      </section>
+
+      <div class="guide-next">
+        <p class="guide-next__title">AI に話しかけて、アプリの公開や見守りを任せましょう</p>
+        <p>まだアプリを公開していない方は、まず公開までの流れをご覧ください。</p>
+        <a href="{{ url_for('index') }}#how" class="btn btn--primary">公開までの流れを見る</a>
+      </div>
+    </div>
+{% endblock %}
