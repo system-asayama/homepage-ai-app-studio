@@ -71,6 +71,11 @@ def guide_ai():
     return render_template("guide_ai.html")
 
 
+@app.route("/guide/manual")
+def guide_manual():
+    return render_template("guide_manual.html")
+
+
 @app.route("/guide/build")
 def guide_build():
     return render_template("guide_build.html")
