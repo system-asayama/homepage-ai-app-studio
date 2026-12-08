@@ -1,10 +1,10 @@
 # homepage-ai-app-studio
 
-AI App Studio のコーポレートサイト（Flask + PostgreSQL / Docker Compose）
+AI App Studio（AIで自分のアプリを作れるサービス）の紹介サイト（Flask + PostgreSQL / Docker Compose）
 
 ## 構成
 - `app.py` … Flask アプリ（トップページ `/`、問い合わせ送信 `POST /contact`、ヘルスチェック `/healthz`）
-- `templates/index.html` … トップページ（サービス・強み・導入イメージ・開発の流れ・FAQ・お問い合わせ）
+- `templates/index.html` … トップページ（使い方・機能・作れるアプリ・比較・FAQ・申し込みフォーム）
 - `static/` … CSS / JS
 - お問い合わせは PostgreSQL の `inquiries` テーブルに保存されます（初回送信時に自動作成）
 

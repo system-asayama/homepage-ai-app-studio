@@ -65,7 +65,7 @@ def contact():
         return redirect(url_for("index") + "#contact")
 
     if save_inquiry(name, email, company, message):
-        flash("お問い合わせありがとうございます。2営業日以内にご連絡いたします。", "success")
+        flash("送信ありがとうございます。担当者よりご連絡いたします。", "success")
     else:
         flash("送信に失敗しました。時間をおいて再度お試しください。", "error")
     return redirect(url_for("index") + "#contact")
