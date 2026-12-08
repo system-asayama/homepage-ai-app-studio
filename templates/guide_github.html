@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHubの登録方法｜AI App Studio</title>
+  <meta name="description" content="AI App Studio を使うために必要な GitHub（ギットハブ）のアカウント登録と、AI App Studio とのつなぎ方を、はじめての方向けにやさしく説明します。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="{{ url_for('index') }}" class="logo"><span class="logo__mark">◆</span> AI App Studio</a>
+      <button class="nav-toggle" aria-label="メニュー" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav">
+        <a href="{{ url_for('index') }}#how">使い方</a>
+        <a href="{{ url_for('index') }}#plans">プラン</a>
+        <a href="{{ url_for('index') }}#faq">よくある質問</a>
+        {% if login_url %}<a href="{{ login_url }}">ログイン</a>{% endif %}
+        <a href="{{ register_url }}" class="btn btn--small">無料で登録</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="guide-hero">
+      <div class="container container--narrow">
+        <p class="crumb"><a href="{{ url_for('index') }}">トップ</a> › 利用ガイド</p>
+        <p class="section__eyebrow">GUIDE</p>
+        <h1 class="guide-hero__title">GitHub（ギットハブ）の登録方法</h1>
+        <p class="guide-hero__lead">
+          AI App Studio を使うには、GitHub のアカウントが必要です。<br>
+          はじめての方でも迷わないように、登録から AI App Studio とつなぐまでを順番に説明します。
+        </p>
+        <ul class="guide-meta">
+          <li>⏱ かかる時間：<strong>約10分</strong></li>
+          <li>💴 料金：<strong>無料</strong></li>
+          <li>📧 用意するもの：<strong>メールアドレス</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container container--narrow guide">
+      <!-- 目次 -->
+      <nav class="toc" aria-label="もくじ">
+        <p class="toc__title">📑 もくじ</p>
+        <ol>
+          <li><a href="#what">GitHub ってなに？</a></li>
+          <li><a href="#signup">GitHub のアカウントを作る</a></li>
+          <li><a href="#security">ログインを安全にする（2段階認証）</a></li>
+          <li><a href="#connect">AI App Studio とつなぐ</a></li>
+          <li><a href="#trouble">困ったとき</a></li>
+        </ol>
+      </nav>
+
+      <!-- 1 -->
+      <section class="guide-sec" id="what">
+        <h2><span class="guide-sec__num">1</span>GitHub ってなに？</h2>
+        <p>GitHub は、<strong>アプリの中身（プログラム）を保管しておくための場所</strong>です。世界中で使われていて、無料で使えます。</p>
+        <p>AI でアプリを作ると、できあがったアプリはここに保管されることがよくあります。AI App Studio は、GitHub に保管してあるアプリを受け取って、インターネットに公開します。</p>
+        <div class="flow-mini">
+          <span>🤖 AIでアプリを作る</span><b>→</b><span>🐙 GitHubに保管</span><b>→</b><span>◆ AI App Studioが公開</span>
+        </div>
+        <div class="tip">💡 GitHub の画面は英語ですが、このガイドでは押すボタンの名前を日本語訳つきで紹介します。ブラウザの「日本語に翻訳」機能を使っても大丈夫です。</div>
+      </section>
+
+      <!-- 2 -->
+      <section class="guide-sec" id="signup">
+        <h2><span class="guide-sec__num">2</span>GitHub のアカウントを作る</h2>
+        <p>すでに GitHub のアカウントを持っている方は、<a href="#connect">「4. AI App Studio とつなぐ」</a>へ進んでください。</p>
+
+        <ol class="gsteps">
+          <li class="gstep">
+            <h3>登録ページを開く</h3>
+            <p>次のボタンから、GitHub の登録ページを開きます。</p>
+            <p><a class="btn btn--primary" href="https://github.com/signup" target="_blank" rel="noopener">GitHub の登録ページを開く ↗</a></p>
+            <p class="small">（または <code>github.com</code> を開いて、右上の <span class="kbd">Sign up</span>（登録）を押します）</p>
+          </li>
+          <li class="gstep">
+            <h3>メールアドレス・パスワード・ユーザー名を入力</h3>
+            <table class="terms">
+              <tr><th>画面の表示</th><th>意味</th><th>入れるもの</th></tr>
+              <tr><td>Email</td><td>メールアドレス</td><td>ふだん使っているメールアドレス</td></tr>
+              <tr><td>Password</td><td>パスワード</td><td>15文字以上、または「数字と小文字を含む8文字以上」</td></tr>
+              <tr><td>Username</td><td>ユーザー名</td><td>半角英数字とハイフン（-）。アプリのURLの一部になることがあります</td></tr>
+              <tr><td>Your Country/Region</td><td>国・地域</td><td>Japan（日本）</td></tr>
+            </table>
+            <div class="tip">💡 ユーザー名は、ほかの人と同じものは使えません。赤い文字が出たら、数字を足すなどして変えてみてください（例：<code>yamada-shop</code> → <code>yamada-shop-2026</code>）。</div>
+            <p>お知らせメールを受け取るかどうかのチェック欄は、どちらでもかまいません。入力できたら <span class="kbd">Continue</span>（次へ）または <span class="kbd">Create account</span>（アカウント作成）を押します。</p>
+          </li>
+          <li class="gstep">
+            <h3>「人間かどうか」の確認に答える</h3>
+            <p>パズルや絵を選ぶ問題が出たら、画面の指示どおりに答えます。ロボットによる登録を防ぐためのもので、何回か出ることもあります。</p>
+          </li>
+          <li class="gstep">
+            <h3>メールに届いたコードを入力</h3>
+            <p>入力したメールアドレスに、GitHub から<strong>数字のコード</strong>が届きます。そのコードを GitHub の画面に入力すると、登録完了です。</p>
+            <div class="tip">💡 メールが届かないときは、<strong>迷惑メール</strong>や<strong>プロモーション</strong>のフォルダも確認してください。</div>
+          </li>
+          <li class="gstep">
+            <h3>ログインして完了</h3>
+            <p>登録したメールアドレス（またはユーザー名）とパスワードでログインします。</p>
+            <p>「何に使いますか？」などの質問や、有料プランの案内が出ることがありますが、<strong>スキップ（Skip）して大丈夫</strong>です。AI App Studio は<strong>無料プラン（Free）</strong>で使えます。</p>
+          </li>
+        </ol>
+        <p class="small">※ GitHub の画面のデザインや文言は、変わることがあります。</p>
+      </section>
+
+      <!-- 3 -->
+      <section class="guide-sec" id="security">
+        <h2><span class="guide-sec__num">3</span>ログインを安全にする（2段階認証）</h2>
+        <p>GitHub では、しばらく使っていると<strong>「2段階認証（Two-factor authentication）」の設定</strong>を求められます。パスワードに加えて、スマホで確認することで、他人にログインされるのを防ぐしくみです。</p>
+        <ol class="plain-list">
+          <li>スマホに認証アプリ（<strong>Google Authenticator</strong> や <strong>Microsoft Authenticator</strong> など）を入れます。</li>
+          <li>GitHub の案内に出る <strong>QRコード</strong>を、認証アプリで読み取ります。</li>
+          <li>認証アプリに表示された<strong>6けたの数字</strong>を GitHub に入力します。</li>
+          <li>最後に表示される<strong>「リカバリーコード（Recovery codes）」を必ず保存</strong>します（ダウンロードまたは印刷）。</li>
+        </ol>
+        <div class="warn">⚠️ リカバリーコードは、スマホをなくしたときに GitHub にログインするための大切なコードです。なくすとログインできなくなることがあるので、安全な場所に保管してください。</div>
+      </section>
+
+      <!-- 4 -->
+      <section class="guide-sec" id="connect">
+        <h2><span class="guide-sec__num">4</span>AI App Studio とつなぐ</h2>
+        <p>GitHub のアカウントができたら、AI App Studio とつなぎます。<strong>先に GitHub にログインした状態</strong>で進めるとスムーズです。</p>
+        <ol class="gsteps">
+          <li class="gstep">
+            <h3>AI App Studio にログイン</h3>
+            <p>まだ登録していない方は、先に AI App Studio に登録します。</p>
+            <p>
+              <a class="btn btn--primary" href="{{ register_url }}">AI App Studio に無料で登録</a>
+              {% if login_url %}<a class="btn btn--ghost" href="{{ login_url }}">ログイン</a>{% endif %}
+            </p>
+          </li>
+          <li class="gstep">
+            <h3>「GitHubアカウント」の画面を開く</h3>
+            <p>メニューの <span class="kbd">🔗 外部連携</span> → <span class="kbd">🐙 GitHubアカウント</span> を開きます。</p>
+          </li>
+          <li class="gstep">
+            <h3>「GitHubアカウントを連携する」を押す</h3>
+            <p><span class="kbd">GitHubアカウントを連携する →</span> を押すと、GitHub の画面に切りかわります。</p>
+          </li>
+          <li class="gstep">
+            <h3>GitHub の画面で「Authorize」を押す</h3>
+            <p>「AI App Studio があなたの GitHub を使ってもいいですか？」という確認画面が出るので、緑色の <span class="kbd">Authorize</span>（許可する）を押します。</p>
+            <div class="tip">💡 AI App Studio は、あなたのアプリを受け取って公開したり、公開のための設定ファイルを自動で作ったりするために、GitHub の読み書きの許可をもらいます。</div>
+          </li>
+          <li class="gstep">
+            <h3>「連携済み」になったら完了</h3>
+            <p>AI App Studio の画面に戻り、あなたの GitHub のユーザー名が<strong>「連携済み」</strong>と表示されれば完了です。</p>
+            <p>続けて、同じ画面の <span class="kbd">リポジトリを追加</span> から、公開したいアプリを選びます。</p>
+            <p class="small">※「リポジトリ」は、GitHub の中にあるアプリ1つぶんの保管場所のことです。</p>
+          </li>
+        </ol>
+        <div class="tip">💡 まだ GitHub にアプリがない場合は、メニューの <span class="kbd">🆕 作成・取り込み</span> → <span class="kbd">➕ 新規リポジトリ</span> から、AI App Studio の画面で新しく作れます。</div>
+      </section>
+
+      <!-- 5 -->
+      <section class="guide-sec" id="trouble">
+        <h2><span class="guide-sec__num">5</span>困ったとき</h2>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>GitHub からのメールが届きません。</summary>
+            <p>迷惑メール・プロモーションのフォルダを確認してください。それでも届かないときは、GitHub の画面でコードの再送（Resend）を押すか、入力したメールアドレスにまちがいがないか確認してください。</p>
+          </details>
+          <details class="faq__item">
+            <summary>使いたいユーザー名が使えません。</summary>
+            <p>すでにほかの人が使っている名前は使えません。数字やハイフンを足して、別の名前にしてください。</p>
+          </details>
+          <details class="faq__item">
+            <summary>英語の画面がわかりません。</summary>
+            <p>Chrome や Edge などのブラウザでは、画面を右クリックして「日本語に翻訳」を選ぶと、日本語で表示できます。</p>
+          </details>
+          <details class="faq__item">
+            <summary>AI App Studio に「GitHubアカウントを連携する」ボタンが見つかりません。</summary>
+            <p>メニューの「🔗 外部連携」→「🐙 GitHubアカウント」を開いてください。それでも表示されないときは、<a href="{{ url_for('index') }}#contact">お問い合わせ</a>からご連絡ください。</p>
+          </details>
+          <details class="faq__item">
+            <summary>GitHub のアカウントを2つ以上つなぎたいです。</summary>
+            <p>いったんブラウザで GitHub からログアウト（Sign out）し、もう一方のアカウントでログインしてから、「GitHubアカウント」画面の「＋ 別のGitHubアカウントを追加」を押してください。</p>
+          </details>
+        </div>
+      </section>
+
+      <div class="guide-next">
+        <p class="guide-next__title">GitHub の準備ができたら、次はアプリの公開です</p>
+        <p>サーバーとドメインを登録して、「自動で公開」を押すだけ。むずかしい設定はぜんぶ自動です。</p>
+        <a href="{{ url_for('index') }}#how" class="btn btn--primary">公開までの流れを見る</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="{{ url_for('index') }}" class="logo logo--light"><span class="logo__mark">◆</span> AI App Studio</a>
+      <nav class="footer__nav">
+        <a href="{{ url_for('index') }}#how">使い方</a>
+        <a href="{{ url_for('index') }}#plans">プラン</a>
+        <a href="{{ url_for('guide_github') }}">GitHubの登録方法</a>
+        <a href="{{ url_for('index') }}#faq">よくある質問</a>
+        <a href="{{ url_for('index') }}#contact">お問い合わせ</a>
+      </nav>
+      <p class="footer__copy">&copy; <span id="year"></span> AI App Studio. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
