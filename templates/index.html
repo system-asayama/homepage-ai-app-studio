@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI App Studio｜作って、公開して、見守って、直す。アプリづくりをまるごとAIと。</title>
-  <meta name="description" content="AI App Studio（AIアプリスタジオ）は、AIの力で自分のWebアプリを作り、公開し、運用し、問題が起きたら直すところまでを一つにまとめたサービスです。サーバーやプログラミングの専門知識は要りません。">
+  <title>AI App Studio｜GitHubにpushするだけで、公開・監視・修正まで。</title>
+  <meta name="description" content="AI App Studio（AIアプリスタジオ）は、GitHubとつなぐだけで、自動デプロイ・HTTPS・稼働監視・AIによるエラー解析までをまとめて行えるサービスです。サーバーやGitHub Actionsの設定は自動。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -34,12 +34,12 @@
       <div class="hero__bg" aria-hidden="true"></div>
       <div class="container hero__grid">
         <div>
-          <p class="hero__eyebrow">AIアプリスタジオ</p>
-          <h1 class="hero__title"><span class="nw">作って、</span><span class="nw">公開して、</span><br><span class="grad"><span class="nw">見守って、</span><span class="nw">直す。</span></span></h1>
+          <p class="hero__eyebrow">AIアプリスタジオ × GitHub</p>
+          <h1 class="hero__title"><span class="nw">GitHubに</span><span class="nw">pushするだけで、</span><br><span class="grad"><span class="nw">公開まで。</span></span></h1>
           <p class="hero__lead">
-            AIの力で、自分専用のWebアプリを作ってインターネットに公開。<br>
-            公開したあとの稼働確認やエラーの原因調査まで、ひとつの画面で。<br>
-            サーバーやプログラミングの専門知識は、要りません。
+            GitHubのリポジトリをつなぐだけ。<br>
+            自動デプロイ・HTTPS・稼働監視・AIによるエラー解析まで、ひとつの画面で。<br>
+            サーバーやGitHub Actionsの設定は、AI App Studioが自動で行います。
           </p>
           <div class="hero__cta">
             <a href="{{ register_url }}" class="btn btn--primary">無料で登録する</a>
@@ -50,20 +50,21 @@
         <!-- 画面イメージ -->
         <div class="demo reveal" aria-label="AI App Studio の画面イメージ">
           <div class="demo__window">
-            <div class="demo__bar"><i></i><i></i><i></i><span>AI App Studio ─ 予約管理アプリ</span></div>
+            <div class="demo__bar"><i></i><i></i><i></i><span>AI App Studio ─ リポジトリ</span></div>
             <div class="demo__body">
               <div class="mock__head">
-                <strong>予約管理アプリ</strong>
-                <span class="mock__btn">🚀 おまかせ公開</span>
+                <strong>🐙 your-name/my-shop-app</strong>
+                <span class="mock__btn">main</span>
               </div>
               <div class="status">
-                <div class="status__row"><span class="dot dot--ok"></span>公開中<a>https://yoyaku.example.app</a></div>
+                <div class="status__row"><span class="dot dot--ok"></span>git push → GitHub Actions<span class="status__sub">デプロイ成功</span></div>
+                <div class="status__row"><span class="dot dot--ok"></span>公開中<a>https://myshop.example.app</a></div>
                 <div class="status__row"><span class="dot dot--ok"></span>コンテナ稼働中<span class="status__sub">web / db</span></div>
               </div>
               <div class="chat chat--ai">
                 <span class="chat__ai">✦ AIログ解析</span>
                 <b>原因候補：</b>データベースの接続先設定が見つかりません。<br>
-                <b>修正方針：</b>環境変数 DATABASE_URL を設定して再デプロイしてください。
+                <b>関連ファイル：</b>app.py / docker-compose.yml
               </div>
               <div class="mock__actions">
                 <span>📜 デプロイ履歴</span><span>↩ 前の状態に戻す</span><span>🔍 コードレビュー</span>
@@ -79,78 +80,78 @@
       <div class="container">
         <div class="section__head">
           <p class="section__eyebrow">HOW TO START</p>
-          <h2 class="section__title">4ステップで、アプリを公開</h2>
-          <p class="section__desc">むずかしい環境構築やサーバーの契約は要りません。</p>
+          <h2 class="section__title">GitHubとつないで、4ステップで公開</h2>
+          <p class="section__desc">デプロイの設定ファイルもサーバーの鍵も、自分で書く必要はありません。</p>
         </div>
         <ol class="steps steps--4">
           <li class="step reveal">
             <span class="step__num">1</span>
-            <h3>登録する</h3>
-            <p>メールアドレスとパスワードで登録。届いた確認メールのリンクを開けば準備完了です。</p>
+            <h3>登録してGitHubと連携</h3>
+            <p>メールアドレスで登録し、GitHubアカウントをつなぎます。複数のアカウントも連携できます。</p>
           </li>
           <li class="step reveal">
             <span class="step__num">2</span>
-            <h3>アプリを作る</h3>
-            <p>「内蔵プロジェクト」で名前とテンプレートを選んで作成。中身はAIに手伝ってもらいながら仕上げます。</p>
+            <h3>リポジトリを選ぶ</h3>
+            <p>既存のリポジトリを選ぶだけ。新しいリポジトリの作成や、既存リポジトリのコピーも画面からできます。</p>
           </li>
           <li class="step reveal">
             <span class="step__num">3</span>
-            <h3>おまかせ公開</h3>
-            <p>ボタンを押すだけ。サーバーの用意や設定は運営のサーバーにおまかせで、公開URLが発行されます。</p>
+            <h3>自動セットアップ</h3>
+            <p>公開先を選ぶと、GitHub Actionsのデプロイ設定とSecretsを自動で用意。運営サーバーに「おまかせ公開」もできます。</p>
           </li>
           <li class="step reveal">
             <span class="step__num">4</span>
-            <h3>使ってもらう</h3>
-            <p>URLを共有すれば、誰でもアクセスできます。直したらもう一度押すだけで最新版に更新。</p>
+            <h3>pushすれば公開</h3>
+            <p>あとはいつも通りGitHubにpushするだけ。自動でデプロイされ、HTTPSつきのURLで公開されます。</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- Features: 5 flows -->
+    <!-- Features -->
     <section class="section section--alt" id="features">
       <div class="container">
         <div class="section__head">
           <p class="section__eyebrow">FEATURES</p>
-          <h2 class="section__title">アプリづくりの「全部」が、ここに</h2>
-          <p class="section__desc">コードを作るだけで終わらない。公開・運用・修正までをひとつのサービスで。</p>
+          <h2 class="section__title">push のあとの「全部」を、まかせられる</h2>
+          <p class="section__desc">コードはGitHubに。公開・運用・修正はAI App Studioに。</p>
         </div>
         <div class="cards">
           <article class="card reveal">
-            <div class="card__icon">🛠️</div>
-            <p class="card__label">作る</p>
-            <h3>AIと一緒にアプリを作る</h3>
-            <p>プロジェクト作成、ファイルの作成・編集、AIによるコードレビュー、プロジェクト複製。Dockerの設定も足りなければ自動で補います。</p>
+            <div class="card__icon">🐙</div>
+            <p class="card__label">つなぐ</p>
+            <h3>GitHubリポジトリと連携</h3>
+            <p>GitHubアカウントを連携してリポジトリを選ぶだけ。新規作成・コピーも画面から。AIコーディングツールで書いたコードも、そのまま公開できます。</p>
           </article>
           <article class="card reveal">
-            <div class="card__icon">🗂️</div>
-            <p class="card__label">管理する</p>
-            <h3>コードとチームを管理する</h3>
-            <p>GitHubを使わない「内蔵プロジェクト」でも、ブランチ管理や共同編集ができます。既存のGitHubリポジトリとの連携にも対応。</p>
+            <div class="card__icon">⚙️</div>
+            <p class="card__label">セットアップ</p>
+            <h3>デプロイ設定を自動作成</h3>
+            <p>GitHub Actionsのワークフロー、Secrets、SSH鍵を自動で用意。DockerやCompose設定が足りなければ補います。</p>
           </article>
           <article class="card reveal">
             <div class="card__icon">🚀</div>
             <p class="card__label">公開する</p>
-            <h3>ボタンひとつで公開する</h3>
-            <p>Docker・nginx・HTTPS(SSL)の設定まで自動で。本番/開発など環境ごとにサーバー・ドメインを分けたデプロイ、履歴、ロールバックも。</p>
+            <h3>pushで自動デプロイ</h3>
+            <p>Docker・nginx・HTTPS(SSL)まで自動。main は本番、dev は開発環境など、ブランチごとにサーバーやドメインを分けられます。</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__icon">🛟</div>
+            <p class="card__label">守る</p>
+            <h3>失敗しても自動で戻す</h3>
+            <p>デプロイ後に起動を確認し、応答がなければ直前のバージョンへ自動ロールバック。履歴から手動で戻すこともできます。</p>
           </article>
           <article class="card reveal">
             <div class="card__icon">👀</div>
             <p class="card__label">見守る</p>
-            <h3>動いているか見守る</h3>
+            <h3>稼働状況とログを確認</h3>
             <p>コンテナの稼働状態やログをいつでも確認。デプロイに失敗したときはメールでお知らせします。</p>
           </article>
           <article class="card reveal">
             <div class="card__icon">🩺</div>
             <p class="card__label">直す</p>
-            <h3>エラーをAIが調べる</h3>
-            <p>ログからエラーを抜き出し、AIが原因候補・修正方針・次に実行すべきコマンドを提示します。</p>
-          </article>
-          <article class="card reveal">
-            <div class="card__icon">🔌</div>
-            <p class="card__label">つなぐ</p>
-            <h3>AIツールから操作する</h3>
-            <p>MCPに対応。Claude などのAIツールとつなげば、アプリの操作や確認をAIに頼めます。</p>
+            <h3>AIがエラーとコードを調べる</h3>
+            <p>ログからエラーを抜き出し、原因候補・修正方針・関連ファイルを提示。ブランチ単位のAIコードレビューにも対応。</p>
           </article>
         </div>
       </div>
@@ -173,7 +174,7 @@
         <div class="results">
           <div class="result reveal"><h3>原因候補</h3><p>何が起きているのかを、わかりやすい言葉で。</p></div>
           <div class="result reveal"><h3>修正方針</h3><p>どこをどう直せばよいかを提示します。</p></div>
-          <div class="result reveal"><h3>次のコマンド</h3><p>次に実行すべき操作まで案内します。</p></div>
+          <div class="result reveal"><h3>関連ファイル・次の操作</h3><p>リポジトリの実在ファイルと照合して、見るべきファイルと次の操作を案内します。</p></div>
         </div>
       </div>
     </section>
@@ -183,25 +184,25 @@
       <div class="container container--narrow">
         <div class="section__head">
           <p class="section__eyebrow">WHY AI APP STUDIO</p>
-          <h2 class="section__title">公開までの「面倒」を、まるごと省く</h2>
+          <h2 class="section__title">push から公開までの「面倒」を、まるごと省く</h2>
         </div>
         <div class="compare reveal">
           <div class="compare__col">
-            <h3>ふつうのアプリ公開</h3>
+            <h3>自分で用意する場合</h3>
             <ul>
-              <li>サーバーを契約して設定する</li>
-              <li>Docker・nginx・HTTPSを自分で構築</li>
+              <li>GitHub Actionsのワークフローを書く</li>
+              <li>SSH鍵やSecretsを登録する</li>
+              <li>Docker・nginx・HTTPSを構築する</li>
               <li>エラーはログを読んで自力で調査</li>
-              <li>戻すときはコマンド操作</li>
             </ul>
           </div>
           <div class="compare__col compare__col--accent">
             <h3>AI App Studio</h3>
             <ul>
-              <li>おまかせ公開ならサーバー不要</li>
+              <li>ワークフローは自動で作成</li>
+              <li>鍵とSecretsも自動で登録</li>
               <li>公開に必要な設定は自動</li>
-              <li>AIが原因と直し方を提示</li>
-              <li>デプロイ履歴から元に戻せる</li>
+              <li>AIが原因と関連ファイルを提示</li>
             </ul>
           </div>
         </div>
@@ -244,28 +245,28 @@
         </div>
         <div class="faq">
           <details class="faq__item">
-            <summary>プログラミングやサーバーの知識がなくても使えますか？</summary>
-            <p>はい。アプリ作りはAIが手伝い、公開は「おまかせ公開」のボタンを押すだけです。サーバーの契約や設定は必要ありません。</p>
+            <summary>GitHubのアカウントは必要ですか？</summary>
+            <p>はい。AI App Studio はGitHubと連携して使うことを基本にしています。GitHubのアカウントは無料で作成できます。</p>
           </details>
           <details class="faq__item">
-            <summary>登録すればすぐに全部の機能が使えますか？</summary>
-            <p>「内蔵プロジェクト」と「おまかせ公開」は運営の許可制です。登録後、使いたい旨をお知らせいただくと利用できるようになります。</p>
+            <summary>今あるリポジトリをそのまま使えますか？</summary>
+            <p>はい。連携したGitHubアカウントのリポジトリから選ぶだけで使えます。プライベートリポジトリにも対応しています。</p>
+          </details>
+          <details class="faq__item">
+            <summary>GitHub Actions や Docker の知識は必要ですか？</summary>
+            <p>いいえ。自動セットアップがデプロイ用のワークフローやSecretsを用意し、Docker・nginx・HTTPSの設定も自動で行います。</p>
+          </details>
+          <details class="faq__item">
+            <summary>どこに公開されますか？</summary>
+            <p>運営が用意したサーバーに公開する「おまかせ公開」と、ご自身のサーバー（SSH接続できるVPSなど）への公開から選べます。おまかせ公開は運営の許可制のため、利用をご希望の方はお問い合わせください。</p>
+          </details>
+          <details class="faq__item">
+            <summary>本番と開発で環境を分けられますか？</summary>
+            <p>はい。main は本番、dev は開発環境のように、ブランチごとにサーバー・ドメイン・ポートを分けてデプロイできます。</p>
           </details>
           <details class="faq__item">
             <summary>AIの利用料はかかりますか？</summary>
             <p>AI機能は、ご自身で登録したAIサービス（OpenAI / Claude / Gemini など）のAPIキーを使って動きます。AIの利用料は、そのAPIキー側で発生します。</p>
-          </details>
-          <details class="faq__item">
-            <summary>GitHubのリポジトリを使うこともできますか？</summary>
-            <p>はい。GitHubと連携して既存のリポジトリを接続できます。GitHubを使わない「内蔵プロジェクト」とお好みで使い分けられます。</p>
-          </details>
-          <details class="faq__item">
-            <summary>自分のサーバーに公開することはできますか？</summary>
-            <p>はい。SSHで接続できるサーバーやHerokuへのデプロイに対応しています。本番・開発など環境ごとにサーバーやドメインを分けることもできます。</p>
-          </details>
-          <details class="faq__item">
-            <summary>公開したアプリを直したら、どうすれば更新できますか？</summary>
-            <p>もう一度「おまかせ公開」を押すと最新版に更新されます。うまく動かないときは、デプロイ履歴から前の状態に戻すこともできます。</p>
           </details>
         </div>
       </div>
@@ -277,7 +278,7 @@
         <div class="section__head">
           <p class="section__eyebrow">CONTACT</p>
           <h2 class="section__title">利用申請・お問い合わせ</h2>
-          <p class="section__desc">「内蔵プロジェクト」「おまかせ公開」の利用申請や、ご質問はこちらからどうぞ。</p>
+          <p class="section__desc">「おまかせ公開」の利用申請や、ご質問はこちらからどうぞ。</p>
         </div>
 
         {% with messages = get_flashed_messages(with_categories=true) %}
@@ -299,7 +300,7 @@
             <input type="email" name="email" required maxlength="200" autocomplete="email">
           </label>
           <label><span class="form__label">内容 <span class="req">必須</span></span>
-            <textarea name="message" rows="6" required maxlength="5000" placeholder="例：内蔵プロジェクトとおまかせ公開を使いたいです（登録済みのメールアドレス：〜）"></textarea>
+            <textarea name="message" rows="6" required maxlength="5000" placeholder="例：おまかせ公開を使いたいです（登録済みのメールアドレス：〜）"></textarea>
           </label>
           <button type="submit" class="btn btn--primary btn--block">送信する</button>
         </form>
