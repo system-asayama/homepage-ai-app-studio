@@ -1,0 +1,151 @@
+{% extends "guide_base.html" %}
+{% block title %}エックスサーバーVPSの登録方法{% endblock %}
+{% block description %}AI App Studio でアプリを公開するための、エックスサーバーVPSの申し込みから、AI App Studio への登録までを、はじめての方向けにやさしく説明します。{% endblock %}
+{% block content %}
+    <section class="guide-hero">
+      <div class="container container--narrow">
+        <p class="crumb"><a href="{{ url_for('index') }}">トップ</a> › 利用ガイド</p>
+        <p class="section__eyebrow">GUIDE</p>
+        <h1 class="guide-hero__title">エックスサーバーVPSの登録方法</h1>
+        <p class="guide-hero__lead">
+          アプリを公開する「サーバー」を、エックスサーバーVPSで用意する方法です。<br>
+          申し込みから、AI App Studio に登録するところまでを順番に説明します。
+        </p>
+        <ul class="guide-meta">
+          <li>⏱ かかる時間：<strong>約20分</strong></li>
+          <li>💴 料金：<strong>エックスサーバーVPSの利用料（月額）</strong></li>
+          <li>📧 用意するもの：<strong>メールアドレス・支払い方法</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container container--narrow guide">
+      <nav class="toc" aria-label="もくじ">
+        <p class="toc__title">📑 もくじ</p>
+        <ol>
+          <li><a href="#apply">エックスサーバーVPSに申し込む</a></li>
+          <li><a href="#filter">通信の許可を設定する（パケットフィルター）</a></li>
+          <li><a href="#ip">IPアドレスを確認する</a></li>
+          <li><a href="#connect">AI App Studio に登録する</a></li>
+          <li><a href="#domain">ドメインをサーバーにつなぐ</a></li>
+          <li><a href="#trouble">困ったとき</a></li>
+        </ol>
+      </nav>
+
+      <section class="guide-sec" id="apply">
+        <h2><span class="guide-sec__num">1</span>エックスサーバーVPSに申し込む</h2>
+        <ol class="gsteps">
+          <li class="gstep">
+            <h3>申し込みページを開く</h3>
+            <p><a class="btn btn--primary" href="https://vps.xserver.ne.jp/" target="_blank" rel="noopener">エックスサーバーVPSを開く ↗</a></p>
+            <p>「お申し込み」ボタンを押します。</p>
+          </li>
+          <li class="gstep">
+            <h3>XServerアカウントを作る</h3>
+            <p>はじめての方は「すぐにスタート！新規お申込み」などから、メールアドレスとパスワードを入れて XServerアカウントを作ります。メールに届く<strong>確認コード</strong>を入力し、お名前・住所などを登録します。</p>
+            <p class="small">すでに XServer のアカウントを持っている方は、ログインして進みます。</p>
+          </li>
+          <li class="gstep">
+            <h3>サーバーの内容を選ぶ</h3>
+            <table class="terms">
+              <tr><th>項目</th><th>選ぶもの</th></tr>
+              <tr><td>サーバー名</td><td>自由（例：<code>my-app-server</code>）</td></tr>
+              <tr><td>プラン</td><td>メモリ <strong>2GB 以上</strong>がおすすめ（アプリを動かす準備に余裕が出ます）</td></tr>
+              <tr><td>イメージタイプ（OS）</td><td>「OS」→ <strong>Ubuntu</strong>（いちばん新しい番号のもの）</td></tr>
+              <tr><td>root パスワード</td><td>自分で決めるパスワード。<strong>AI App Studio への登録で使うので、必ず控えておきます</strong></td></tr>
+              <tr><td>SSH Key</td><td>「作成しない」「登録しない」など、キーを使わない選択でOK（パスワードで登録できます）</td></tr>
+            </table>
+            <div class="warn">⚠️ root パスワードは、サーバーを自由に操作できる「親カギ」です。他人に教えたり、画面共有に映したりしないでください。</div>
+          </li>
+          <li class="gstep">
+            <h3>支払い方法を選んで申し込む</h3>
+            <p>契約期間と支払い方法（クレジットカードなど）を選び、申し込みを完了します。数分でサーバーができあがります。</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="guide-sec" id="filter">
+        <h2><span class="guide-sec__num">2</span>通信の許可を設定する（パケットフィルター）</h2>
+        <p>エックスサーバーVPSには、外からの通信を止める「パケットフィルター」という機能があります。AI App Studio がサーバーにつなげるように、また、公開したアプリを誰でも見られるように、次の通信を<strong>許可</strong>します。</p>
+        <ol class="plain-list">
+          <li>VPS管理画面で、作ったサーバーの「<strong>パケットフィルター設定</strong>」を開きます。</li>
+          <li>パケットフィルターを「ONにする」のまま、次の3つを<strong>許可</strong>に追加します。</li>
+        </ol>
+        <table class="terms">
+          <tr><th>許可するもの</th><th>なんのため？</th></tr>
+          <tr><td>SSH（ポート 22）</td><td>AI App Studio がサーバーにつないで、設定するため</td></tr>
+          <tr><td>Web（ポート 80）</td><td>アプリを見られるようにするため</td></tr>
+          <tr><td>Web（ポート 443）</td><td>鍵マーク付き（安全な通信）でアプリを見られるようにするため</td></tr>
+        </table>
+        <div class="tip">💡 フィルターの種類に「SSH」「Web」がまとまって用意されていることが多いので、それを選んで追加すれば大丈夫です。</div>
+      </section>
+
+      <section class="guide-sec" id="ip">
+        <h2><span class="guide-sec__num">3</span>IPアドレスを確認する</h2>
+        <p>VPS管理画面で、作ったサーバーの「<strong>VPS情報</strong>」を開き、<strong>IPアドレス</strong>（例：<code>85.131.243.201</code> のような数字）をメモします。AI App Studio への登録と、ドメインの設定で使います。</p>
+      </section>
+
+      <section class="guide-sec" id="connect">
+        <h2><span class="guide-sec__num">4</span>AI App Studio に登録する</h2>
+        <ol class="gsteps">
+          <li class="gstep">
+            <h3>AI App Studio にログイン</h3>
+            <p>
+              <a class="btn btn--primary" href="{{ register_url }}">AI App Studio に無料で登録</a>
+              {% if login_url %}<a class="btn btn--ghost" href="{{ login_url }}">ログイン</a>{% endif %}
+            </p>
+          </li>
+          <li class="gstep">
+            <h3>サーバーの登録画面を開く</h3>
+            <p>メニューの <span class="kbd">🖥 サーバー</span> → <span class="kbd">🖥 自分のサーバー</span> → <span class="kbd">＋ サーバーを登録</span> を押し、<span class="kbd">☁ クラウド / VPS</span> の <span class="kbd">Cloud / VPS 連携ページへ</span> を選びます。</p>
+          </li>
+          <li class="gstep">
+            <h3>「XServer VPS」の「連携する」を押して入力</h3>
+            <table class="terms">
+              <tr><th>項目</th><th>入れるもの</th></tr>
+              <tr><td>表示名</td><td>自由（空欄でもOK）</td></tr>
+              <tr><td>IPアドレス</td><td>手順3でメモした IPアドレス</td></tr>
+              <tr><td>ユーザー名</td><td><code>root</code></td></tr>
+              <tr><td>認証方法</td><td>パスワード</td></tr>
+              <tr><td>パスワード</td><td>申し込みのときに決めた root パスワード</td></tr>
+            </table>
+          </li>
+          <li class="gstep">
+            <h3>「連携（接続テスト + 暗号化保存）」を押す</h3>
+            <p>AI App Studio がサーバーにつながるか確認し、問題なければ登録完了です。パスワードは暗号化して保管されます。</p>
+          </li>
+        </ol>
+      </section>
+
+      {% with domain_num=5, ip_example='85.131.243.201' %}{% include "_guide_domain.html" %}{% endwith %}
+
+      <section class="guide-sec" id="trouble">
+        <h2><span class="guide-sec__num">6</span>困ったとき</h2>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>AI App Studio に登録しようとすると「タイムアウト（timed out）」になります。</summary>
+            <p>パケットフィルターで <strong>SSH（ポート22）</strong>が許可されていない可能性があります。<a href="#filter">「2. 通信の許可を設定する」</a>を確認してください。</p>
+          </details>
+          <details class="faq__item">
+            <summary>「パスワードが違う」と言われます。</summary>
+            <p>申し込みのときに決めた <strong>root パスワード</strong>を入れているか確認してください。XServerアカウントのログインパスワードとは別のものです。</p>
+          </details>
+          <details class="faq__item">
+            <summary>公開したアプリが表示されません。</summary>
+            <p>パケットフィルターで <strong>Web（ポート80・443）</strong>が許可されているか、ドメインの登録が反映されているかを確認してください。</p>
+          </details>
+          <details class="faq__item">
+            <summary>鍵マーク（SSL証明書）の取得に失敗しました。</summary>
+            <p>ドメインの登録がまだ反映されていないか、ちがうサーバーを向いている可能性があります。<a href="#domain">「5. ドメインをサーバーにつなぐ」</a>を確認し、少し時間をおいてから AI App Studio の「SSL証明書を再発行」を押してください。</p>
+          </details>
+        </div>
+        <p class="small">※ エックスサーバーVPSの画面のデザインや名前は、変わることがあります。</p>
+      </section>
+
+      <div class="guide-next">
+        <p class="guide-next__title">サーバーの準備ができたら、次はアプリの公開です</p>
+        <p>アプリとサーバー・ドメインを選んで「自動で公開」を押すだけ。むずかしい設定はぜんぶ自動です。</p>
+        <a href="{{ url_for('index') }}#how" class="btn btn--primary">公開までの流れを見る</a>
+      </div>
+    </div>
+{% endblock %}

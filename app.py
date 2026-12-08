@@ -68,6 +68,16 @@ def guide_github():
     return render_template("guide_github.html")
 
 
+@app.route("/guide/xserver")
+def guide_xserver():
+    return render_template("guide_xserver.html")
+
+
+@app.route("/guide/conoha")
+def guide_conoha():
+    return render_template("guide_conoha.html")
+
+
 @app.route("/contact", methods=["POST"])
 def contact():
     name = request.form.get("name", "").strip()
