@@ -63,6 +63,11 @@ def index():
     return render_template("index.html")
 
 
+@app.route("/guide/github")
+def guide_github():
+    return render_template("guide_github.html")
+
+
 @app.route("/contact", methods=["POST"])
 def contact():
     name = request.form.get("name", "").strip()
