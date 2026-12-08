@@ -23,6 +23,9 @@ except ValueError:
 CONTACT_URL = "https://tax-lawyer.biz/contact/"
 
 BLOG_URL = "https://note.com/systemz_eirishi"
+# ConoHa VPS のアフィリエイト（もしもアフィリエイト）
+CONOHA_AFF_URL = "https://af.moshimo.com/af/c/click?a_id=5969097&p_id=2540&pc_id=5631&pl_id=52639"
+CONOHA_AFF_PIXEL = "https://i.moshimo.com/af/i/impression?a_id=5969097&p_id=2540&pc_id=5631&pl_id=52639"
 XSERVER_AFF_URL = "https://px.a8.net/svt/ejp?a8mat=4BILSZ+GDF5O2+CO4+25FF82"
 XSERVER_AFF_PIXEL = "https://www13.a8.net/0.gif?a8mat=4BILSZ+GDF5O2+CO4+25FF82"
 
@@ -35,6 +38,8 @@ def inject_links():
         "monitor_slots_left": MONITOR_SLOTS_LEFT,
         # エックスサーバーVPS のアフィリエイト（A8.net）
         "xserver_aff_url": XSERVER_AFF_URL,
+        "conoha_aff_url": CONOHA_AFF_URL,
+        "conoha_aff_pixel": CONOHA_AFF_PIXEL,
         "xserver_aff_pixel": XSERVER_AFF_PIXEL,
     }
     if AAS_URL:

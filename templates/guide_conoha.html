@@ -16,6 +16,8 @@
           <li>💴 料金：<strong>ConoHa VPSの利用料</strong></li>
           <li>📧 用意するもの：<strong>メールアドレス・電話番号・支払い方法</strong></li>
         </ul>
+        <p><a class="btn btn--primary" href="{{ conoha_aff_url }}" target="_blank" rel="nofollow sponsored noopener">ConoHa VPS を申し込む ↗</a></p>
+        <p class="small">※ このページには広告（アフィリエイトリンク）が含まれています。</p>
       </div>
     </section>
 
@@ -37,7 +39,7 @@
         <ol class="gsteps">
           <li class="gstep">
             <h3>ConoHa のページを開く</h3>
-            <p><a class="btn btn--primary" href="https://www.conoha.jp/vps/" target="_blank" rel="noopener">ConoHa VPS を開く ↗</a></p>
+            <p><a class="btn btn--primary" href="{{ conoha_aff_url }}" target="_blank" rel="nofollow sponsored noopener">ConoHa VPS を開く ↗</a></p>
             <p>「今すぐお申し込み」などのボタンを押します。</p>
           </li>
           <li class="gstep">
@@ -162,4 +164,5 @@
         <a href="{{ url_for('index') }}#how" class="btn btn--primary">公開までの流れを見る</a>
       </div>
     </div>
+    <img class="aff-pixel" border="0" width="1" height="1" src="{{ conoha_aff_pixel }}" alt="" loading="lazy">
 {% endblock %}
