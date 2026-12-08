@@ -1,6 +1,6 @@
 # homepage-ai-app-studio
 
-AI App Studio（作ったアプリをかんたんに公開できるサービス）の紹介サイト（Flask + PostgreSQL / Docker Compose）
+AI App Studio（自分のサーバー・ドメインにアプリをかんたんに公開できるサービス）の紹介サイト（Flask + PostgreSQL / Docker Compose）
 
 ## 構成
 - `app.py` … Flask アプリ（トップページ `/`、問い合わせ送信 `POST /contact`、ヘルスチェック `/healthz`）
