@@ -1,0 +1,293 @@
+{% extends "guide_base.html" %}
+{% block title %}AI App Studio 取扱説明書{% endblock %}
+{% block description %}AI App Studio の画面の見方と、リポジトリの追加・自動セットアップ・更新・見守り・巻き戻し・バックアップなど、すべての機能の使い方をまとめた取扱説明書です。{% endblock %}
+{% block content %}
+    <section class="guide-hero">
+      <div class="container container--narrow">
+        <p class="crumb"><a href="{{ url_for('index') }}">トップ</a> › 利用ガイド</p>
+        <p class="section__eyebrow">MANUAL</p>
+        <h1 class="guide-hero__title">AI App Studio 取扱説明書</h1>
+        <p class="guide-hero__lead">
+          AI App Studio の画面の見方と、それぞれの機能の使い方をまとめました。<br>
+          はじめての方は「1」から順に、使い方を調べたい方は もくじ から目的のところへどうぞ。
+        </p>
+        <ul class="guide-meta">
+          <li>👤 対象：<strong>AI App Studio に登録した方</strong></li>
+          <li>📖 くわしい手順：<strong>各利用ガイドへのリンクつき</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container container--narrow guide">
+      <nav class="toc" aria-label="もくじ">
+        <p class="toc__title">📑 もくじ</p>
+        <ol>
+          <li><a href="#flow">全体の流れ</a></li>
+          <li><a href="#screen">画面の見方（ダッシュボードとメニュー）</a></li>
+          <li><a href="#first">はじめにやること（初期設定）</a></li>
+          <li><a href="#repo-add">アプリ（リポジトリ）を追加する</a></li>
+          <li><a href="#repo-home">アプリの画面でできること</a></li>
+          <li><a href="#setup">公開する（自動セットアップ）</a></li>
+          <li><a href="#update">アプリを直す・新しくする</a></li>
+          <li><a href="#watch">動いているか確認する・通知を受け取る</a></li>
+          <li><a href="#trouble">動かなくなったとき（原因調査・巻き戻し）</a></li>
+          <li><a href="#db">データベースとバックアップ</a></li>
+          <li><a href="#servers">サーバーの管理</a></li>
+          <li><a href="#links">外部連携（AI・WordPress・DNS）</a></li>
+          <li><a href="#cost">AIの利用料金について</a></li>
+          <li><a href="#help">さらに困ったとき</a></li>
+        </ol>
+      </nav>
+
+      <!-- 1 -->
+      <section class="guide-sec" id="flow">
+        <h2><span class="guide-sec__num">1</span>全体の流れ</h2>
+        <p>AI App Studio では、GitHub に保管したアプリ（<strong>リポジトリ</strong>）を、あなたのサーバーとドメインで公開します。いちど公開すれば、あとは GitHub のアプリを新しくするだけで、公開中のアプリも自動で新しくなります。</p>
+        <div class="flow-mini">
+          <span>① 初期設定</span><b>→</b><span>② アプリを追加</span><b>→</b><span>③ 自動セットアップで公開</span><b>→</b><span>④ 直す・見守る</span>
+        </div>
+        <div class="tip">💡 アプリそのものの作り方（Claude Code・ChatGPT の使い方）は<a href="{{ url_for('guide_build') }}">「AIで作って公開するまで」</a>で説明しています。</div>
+      </section>
+
+      <!-- 2 -->
+      <section class="guide-sec" id="screen">
+        <h2><span class="guide-sec__num">2</span>画面の見方（ダッシュボードとメニュー）</h2>
+        <h3 class="guide-h3">ダッシュボード（ログイン直後の画面）</h3>
+        <p>いちばん大きい <span class="kbd">📁 リポジトリを選んで作業</span> が入口です。<span class="kbd">📁 リポジトリ一覧を開く →</span> から、作業したいアプリを選びます。公開・見守り・原因調査などの作業は、すべて<strong>アプリ（リポジトリ）ごとの画面</strong>の中にまとまっています。</p>
+        <h3 class="guide-h3">メニュー（右上の ☰）</h3>
+        <table class="terms">
+          <tr><th>メニュー</th><th>中にあるもの</th></tr>
+          <tr><td>🏠 ダッシュボード</td><td>最初の画面に戻る</td></tr>
+          <tr><td>🪪 マイページ</td><td>アカウント設定・通知設定・AIの利用料の確認など</td></tr>
+          <tr><td>📁 リポジトリ</td><td>登録したアプリの一覧</td></tr>
+          <tr><td>🖥 サーバー</td><td>自分のサーバー・自分のクラスタ</td></tr>
+          <tr><td>🗄 データベース</td><td>DB操作コンソール・DBバックアップ（手動）・自動DBバックアップ</td></tr>
+          <tr><td>🔗 外部連携</td><td>GitHubアカウント・AI APIキー・AIツールと繋ぐ(MCP)・WordPress連携・DNS連携</td></tr>
+          <tr><td>🆕 作成・取り込み</td><td>新規リポジトリ・リポジトリのコピー・サーバーから取り込み</td></tr>
+          <tr><td>📖 はじめに・ガイド</td><td>セットアップガイド・利用マニュアル・ヘルプ・用語集</td></tr>
+        </table>
+        <p class="small">※ 契約内容や権限によって、表示されるメニューが少しちがうことがあります。</p>
+      </section>
+
+      <!-- 3 -->
+      <section class="guide-sec" id="first">
+        <h2><span class="guide-sec__num">3</span>はじめにやること（初期設定）</h2>
+        <p>最初に一度だけ、次の4つを済ませます。</p>
+        <ol class="gsteps">
+          <li class="gstep">
+            <h3>アカウント登録</h3>
+            <p>ログイン画面の「新規登録」から登録し、届いた確認メールのリンクを開きます。確認メールが見つからないときは、迷惑メールフォルダを確認するか、ログイン画面の「確認メールを再送」を使います。</p>
+            <p><a class="btn btn--primary" href="{{ register_url }}">AI App Studio に無料で登録</a></p>
+          </li>
+          <li class="gstep">
+            <h3>GitHub とつなぐ</h3>
+            <p>☰ → <span class="kbd">🔗 外部連携</span> → <span class="kbd">🐙 GitHubアカウント</span> → <span class="kbd">GitHubアカウントを連携する →</span>。</p>
+            <p class="step__link"><a href="{{ url_for('guide_github') }}">📘 GitHubの登録方法</a></p>
+          </li>
+          <li class="gstep">
+            <h3>サーバーを登録する</h3>
+            <p>☰ → <span class="kbd">🖥 サーバー</span> → <span class="kbd">🖥 自分のサーバー</span> → <span class="kbd">＋ サーバーを登録</span>。</p>
+            <p class="step__link"><a href="{{ url_for('guide_xserver') }}">📘 エックスサーバーVPS</a>　<a href="{{ url_for('guide_conoha') }}">📘 ConoHa VPS</a></p>
+          </li>
+          <li class="gstep">
+            <h3>ドメインをサーバーにつなぐ</h3>
+            <p>ドメインの管理画面で、サーバーのIPアドレスを登録します（Aレコード）。</p>
+            <p class="step__link"><a href="{{ url_for('guide_dns') }}">📘 DNS設定・パケットフィルターの解説</a></p>
+          </li>
+        </ol>
+        <div class="tip">💡 ☰ → <span class="kbd">📖 はじめに・ガイド</span> → <span class="kbd">📝 セットアップガイド</span> を開くと、いまの準備状況をチェックリストで確認できます。</div>
+      </section>
+
+      <!-- 4 -->
+      <section class="guide-sec" id="repo-add">
+        <h2><span class="guide-sec__num">4</span>アプリ（リポジトリ）を追加する</h2>
+        <p>公開したいアプリを AI App Studio に登録します。状況に合わせて、次のどれかを使います。</p>
+        <table class="terms">
+          <tr><th>こんなとき</th><th>使う機能</th></tr>
+          <tr><td>GitHub にもうアプリがある</td><td><span class="kbd">📁 リポジトリ</span> → <span class="kbd">＋ リポジトリを追加</span> → 追加したいものにチェック → <span class="kbd">選択したリポジトリを追加</span></td></tr>
+          <tr><td>これから新しく作る</td><td><span class="kbd">🆕 作成・取り込み</span> → <span class="kbd">➕ 新規リポジトリ</span>（空っぽの保管場所を GitHub に作ります）</td></tr>
+          <tr><td>今あるアプリを元に、別のアプリを作りたい</td><td><span class="kbd">🆕 作成・取り込み</span> → <span class="kbd">📑 リポジトリのコピー</span>（コピー元・コピー先・新しい名前を選ぶ）</td></tr>
+          <tr><td>サーバーで動いているけど、GitHub に入っていない</td><td><span class="kbd">🆕 作成・取り込み</span> → <span class="kbd">📥 サーバーから取り込み</span>（サーバーのフォルダを選んで GitHub にコピー）</td></tr>
+        </table>
+        <div class="tip">💡 新しく作るときは「プライベート」にチェックを入れておくのがおすすめです（自分だけが見られます）。</div>
+      </section>
+
+      <!-- 5 -->
+      <section class="guide-sec" id="repo-home">
+        <h2><span class="guide-sec__num">5</span>アプリの画面でできること</h2>
+        <p><span class="kbd">📁 リポジトリ</span> の一覧からアプリ名を押すと、そのアプリの画面が開きます。いちばん上に「<strong>公開中／未公開</strong>」「<strong>サーバー：連携済み／未連携</strong>」が表示されます。</p>
+        <table class="terms">
+          <tr><th>ボタン・項目</th><th>できること</th></tr>
+          <tr><td>🚀 アプリを開く</td><td>公開中のアプリを開く</td></tr>
+          <tr><td>👀 公開・見守り</td><td>公開の処理がうまくいったか確認する・手動で公開し直す・巻き戻す</td></tr>
+          <tr><td>📜 ログ取得・AI解析</td><td>サーバーの記録（ログ）を取り出し、AI がエラーの原因と直し方を調べる</td></tr>
+          <tr><td>🔀 プルリクエスト</td><td>AI などが出した変更の提案を確認して取り込む（AIレビューつき）</td></tr>
+          <tr><td>📝 作業依頼（Issue）</td><td>やってほしい作業を書いて、AI（Copilot）に頼む</td></tr>
+          <tr><td>🔍 コードレビュー</td><td>AI がプログラム全体や一部、セキュリティをチェックする</td></tr>
+          <tr><td>🌱 ブランチ管理</td><td>作業用のブランチ（下書きのコピー）を作る・消す</td></tr>
+          <tr><td>🚀 デプロイ設定</td><td>自動セットアップ・環境別デプロイ設定（本番・開発の分け方）・サーバーの紐づけ</td></tr>
+          <tr><td>📂 ファイル一覧</td><td>アプリの中身（ファイル）を見る</td></tr>
+          <tr><td>🤖 AI設定</td><td>AI 解析で使う AI の種類を選ぶ</td></tr>
+          <tr><td>🔔 通知設定</td><td>失敗したときなどのメール通知（<a href="#watch">8</a> で説明）</td></tr>
+          <tr><td>👥 共同編集者</td><td>GitHub のユーザー名で、一緒に作業する人を招待する（編集できる／閲覧のみ／管理者）</td></tr>
+          <tr><td>🗑 連携解除</td><td>AI App Studio から外す（GitHub のアプリ自体は消えません）</td></tr>
+        </table>
+      </section>
+
+      <!-- 6 -->
+      <section class="guide-sec" id="setup">
+        <h2><span class="guide-sec__num">6</span>公開する（自動セットアップ）</h2>
+        <ol class="gsteps">
+          <li class="gstep">
+            <h3>自動セットアップの画面を開く</h3>
+            <p>アプリの画面の <span class="kbd">🚀 デプロイ設定</span> → <span class="kbd">🚀 自動セットアップを実行</span>（またはリポジトリ一覧の <span class="kbd">🚀 自動セットアップ</span>）。</p>
+            <p>サーバーをまだ選んでいないときは「どちらのサーバーで公開しますか？」と聞かれます。<span class="kbd">🖥 自分でサーバーを用意する</span> を選び、登録したサーバーを選んで <span class="kbd">この組み合わせで進める</span>。</p>
+          </li>
+          <li class="gstep">
+            <h3>設定を入れる</h3>
+            <table class="terms">
+              <tr><th>項目</th><th>入れるもの</th></tr>
+              <tr><td>対象ブランチ</td><td>ふつうは <code>main</code> のまま</td></tr>
+              <tr><td>ドメイン</td><td>公開に使うドメイン（例：<code>yoyaku.my-shop.jp</code>）</td></tr>
+              <tr><td>nginx 自動設定</td><td>チェックを入れる</td></tr>
+              <tr><td>サイトに鍵をかける（https 化）</td><td>チェックを入れる（鍵マーク付きの安全なURLにする）</td></tr>
+              <tr><td>メールアドレス</td><td>鍵マーク（SSL証明書）の更新のお知らせ用（任意）</td></tr>
+              <tr><td>アプリのポート</td><td>空欄でOK（自動で調べます）</td></tr>
+            </table>
+          </li>
+          <li class="gstep">
+            <h3>「🚀 自動セットアップを開始」を押す</h3>
+            <p>次の8つが順番に自動で進みます。画面で進み具合を確認できます。</p>
+            <ol class="plain-list">
+              <li>リポジトリ・サーバーの確認</li>
+              <li>言語スタックを自動判定（アプリの種類を調べる）</li>
+              <li>サーバーの状態を探索</li>
+              <li>足りない開発環境をインストール</li>
+              <li>デプロイ用 SSH 鍵を生成・登録</li>
+              <li>GitHub Actions Secrets を設定</li>
+              <li>deploy.yml をリポジトリにコミット（自動公開のしくみを入れる）</li>
+              <li>ドメイン設定 + SSL 証明書取得</li>
+            </ol>
+            <p>「🎉 セットアップが完了しました。」と出たら、数分で初回の公開が終わります。<span class="kbd">🌐 アプリを開く</span> から確認できます。</p>
+          </li>
+        </ol>
+        <div class="tip">💡 鍵マーク（SSL）だけ失敗したときは、ドメインの設定が反映されるのを待ってから <span class="kbd">🔒 SSL 証明書を再発行</span> を押します。ほかの設定は変わらず、何度押しても安全です。</div>
+        <div class="warn">⚠️ 2回目以降に自動セットアップをやり直すと、前の設定を上書きします。「上記を理解しました」にチェックを入れてから実行します。</div>
+      </section>
+
+      <!-- 7 -->
+      <section class="guide-sec" id="update">
+        <h2><span class="guide-sec__num">7</span>アプリを直す・新しくする</h2>
+        <p>自動セットアップが済んだアプリは、<strong>GitHub の <code>main</code> が新しくなるたびに自動で公開し直されます</strong>。ボタンを押す必要はありません。</p>
+        <ol class="plain-list">
+          <li>Claude Code や ChatGPT（Codex）にアプリを直してもらう（<a href="{{ url_for('guide_build') }}">やり方</a>）</li>
+          <li>アプリの画面の <span class="kbd">🔀 プルリクエスト</span> で、変更の提案を開く。AI レビューで問題がないか確認する</li>
+          <li>プレビュー環境があれば <span class="kbd">プレビューを開く ↗</span> で、公開前に動きを確認する</li>
+          <li>取り込む（マージする）と、数分で公開中のアプリが新しくなる</li>
+        </ol>
+        <div class="tip">💡 本番とは別に「開発用」の公開先を作りたいときは、<span class="kbd">🌳 環境別デプロイ設定</span> で、ブランチごとに公開先を分けられます（例：<code>main</code> → 本番、<code>dev</code> → 開発）。</div>
+      </section>
+
+      <!-- 8 -->
+      <section class="guide-sec" id="watch">
+        <h2><span class="guide-sec__num">8</span>動いているか確認する・通知を受け取る</h2>
+        <h3 class="guide-h3">👀 公開・見守り</h3>
+        <p>アプリの画面の <span class="kbd">👀 公開・見守り</span> で、公開の処理の結果が 🟢成功 / 🔴失敗 / 🟡実行中 で表示されます。<span class="kbd">🔍 詳細・ログを見る</span> で中身を確認でき、AI に失敗の原因を調べてもらうこともできます。<span class="kbd">実行する</span> で、手動で公開し直すこともできます。</p>
+        <h3 class="guide-h3">🔔 メールで知らせてもらう</h3>
+        <p><span class="kbd">🔔 通知設定</span>（マイページからも開けます）で、通知先のメールアドレスを入れ、受け取りたいお知らせをオンにします。</p>
+        <ul class="plain-list">
+          <li>🔴 デプロイ・テストの失敗を検知したとき</li>
+          <li>⚠ コードレビューで問題が見つかったとき</li>
+          <li>🔄 自動巡回で要対応の事象を見つけたとき</li>
+        </ul>
+      </section>
+
+      <!-- 9 -->
+      <section class="guide-sec" id="trouble">
+        <h2><span class="guide-sec__num">9</span>動かなくなったとき（原因調査・巻き戻し）</h2>
+        <ol class="gsteps">
+          <li class="gstep">
+            <h3>まず元に戻す（巻き戻し）</h3>
+            <p><span class="kbd">👀 公開・見守り</span> の過去の公開の一覧で、うまく動いていたときの行の <span class="kbd">↺ 巻き戻し</span> を押すと、サーバーをその時点の状態に戻せます。</p>
+            <p class="small">※ 巻き戻すのはサーバーだけです。GitHub のアプリの中身は変わりません。次に <code>main</code> を新しくすると、また公開し直されます。</p>
+          </li>
+          <li class="gstep">
+            <h3>原因を調べる</h3>
+            <p><span class="kbd">📜 ログ取得・AI解析</span> で、サーバーの記録をもとに AI が原因と直し方を説明します。AI App Studio とつないだ Claude や ChatGPT に「〇〇が動かない原因を調べて」と頼む方法もあります（<a href="{{ url_for('guide_ai') }}">つなぎ方</a>）。</p>
+          </li>
+          <li class="gstep">
+            <h3>直して、もう一度反映する</h3>
+            <p>わかった原因を Claude Code や Codex に伝えて直してもらい、プルリクエストを取り込みます。</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 10 -->
+      <section class="guide-sec" id="db">
+        <h2><span class="guide-sec__num">10</span>データベースとバックアップ</h2>
+        <table class="terms">
+          <tr><th>メニュー</th><th>できること</th></tr>
+          <tr><td>🗄 DB操作コンソール</td><td>アプリのデータベースの中身を見る・直す・コピーする</td></tr>
+          <tr><td>🗄 DBバックアップ（手動）</td><td>いまのデータベースを丸ごと取り出して、ZIP でダウンロードする</td></tr>
+          <tr><td>🔄 自動DBバックアップ</td><td>毎日・毎週など決まった時間に自動でバックアップを取る。古いものは自動で消え、いつでもダウンロードできる</td></tr>
+        </table>
+        <div class="warn">⚠️ お客さんのデータが入るアプリは、<strong>自動DBバックアップを必ず設定</strong>しておきましょう。DB操作コンソールでデータを直す前にも、手動バックアップを取っておくと安心です。</div>
+      </section>
+
+      <!-- 11 -->
+      <section class="guide-sec" id="servers">
+        <h2><span class="guide-sec__num">11</span>サーバーの管理</h2>
+        <p>☰ → <span class="kbd">🖥 サーバー</span> → <span class="kbd">🖥 自分のサーバー</span> で、登録したサーバーの一覧を見られます。<span class="kbd">＋ サーバーを登録</span> では、次の種類から選べます。</p>
+        <table class="terms">
+          <tr><th>種類</th><th>こんなサーバー</th></tr>
+          <tr><td>☁ クラウド / VPS</td><td>エックスサーバーVPS・ConoHa VPS・さくらのVPS など（<strong>おすすめ</strong>）</td></tr>
+          <tr><td>🚀 アプリホスティング（PaaS）</td><td>Heroku などのサービス</td></tr>
+          <tr><td>📁 レンタルサーバー（FTP / FTPS）</td><td>ふつうのレンタルサーバー（できることが限られます）</td></tr>
+          <tr><td>🔧 自前サーバー（手動 SSH）</td><td>IPアドレス・ユーザー名・パスワードを直接入れて登録</td></tr>
+        </table>
+        <p><span class="kbd">🧩 自分のクラスタ</span> では、サーバーを「メイン」と「予備」の組にまとめられます（サーバーを2台以上お持ちの方向け）。</p>
+      </section>
+
+      <!-- 12 -->
+      <section class="guide-sec" id="links">
+        <h2><span class="guide-sec__num">12</span>外部連携（AI・WordPress・DNS）</h2>
+        <table class="terms">
+          <tr><th>メニュー</th><th>できること</th></tr>
+          <tr><td>🔑 AIツールと繋ぐ(MCP)</td><td>Claude・ChatGPT などから、チャットで AI App Studio を操作できるようにする（<a href="{{ url_for('guide_ai') }}">つなぎ方</a>）</td></tr>
+          <tr><td>🤖 AI APIキー</td><td>AI App Studio の中の AI 解析・レビューで使う AI のキーを登録する（OpenAI・Claude・Gemini・OpenRouter）</td></tr>
+          <tr><td>📝 WordPress連携</td><td>WordPress のサイトをつなぎ、Claude などからページや投稿を編集できるようにする</td></tr>
+          <tr><td>🌐 DNS連携</td><td>Cloudflare とつなぐと、公開のときにドメインの設定（Aレコード）を自動で作る（<a href="{{ url_for('guide_dns') }}#cloudflare">くわしく</a>）</td></tr>
+        </table>
+      </section>
+
+      <!-- 13 -->
+      <section class="guide-sec" id="cost">
+        <h2><span class="guide-sec__num">13</span>AIの利用料金について</h2>
+        <p>AI App Studio で AI を使う方法は2つあり、料金のかかり方がちがいます。</p>
+        <table class="terms">
+          <tr><th>使い方</th><th>料金のかかり方</th></tr>
+          <tr><td>AIツールと繋ぐ(MCP)<br><span class="small">（おすすめ）</span></td><td>ふだん使っている Claude や ChatGPT の<strong>契約の範囲内</strong>で使えます。使うたびの追加料金はかかりません</td></tr>
+          <tr><td>AI APIキー</td><td>AI の会社に、<strong>使った分だけ</strong>料金を払います</td></tr>
+        </table>
+        <p>AI APIキーで使った料金は、マイページの <span class="kbd">💴 コスト管理</span> で確認できます。</p>
+      </section>
+
+      <!-- 14 -->
+      <section class="guide-sec" id="help">
+        <h2><span class="guide-sec__num">14</span>さらに困ったとき</h2>
+        <ul class="plain-list">
+          <li>☰ → <span class="kbd">📖 はじめに・ガイド</span> → <span class="kbd">❓ ヘルプ・用語集</span>：横文字の意味と、よくある困りごとの対処</li>
+          <li>AI App Studio とつないだ Claude や ChatGPT に、画面のスクリーンショットを見せて聞く</li>
+          <li>サーバー・ドメイン・DNS のつまずき：<a href="{{ url_for('guide_dns') }}#trouble">よくある失敗と直し方</a></li>
+          <li>ひとりで進めるのが不安な方は、<a href="{{ url_for('index') }}#support">有料サポート</a>もご利用いただけます</li>
+        </ul>
+        <p class="small">※ 画面のデザインやボタンの名前は、改善のため変わることがあります。</p>
+      </section>
+
+      <div class="guide-next">
+        <p class="guide-next__title">さっそく始めてみましょう</p>
+        <p>登録は無料。サーバーとドメインがあれば、ボタンひとつで公開できます。</p>
+        <a href="{{ register_url }}" class="btn btn--primary">AI App Studio に無料で登録</a>
+      </div>
+    </div>
+{% endblock %}

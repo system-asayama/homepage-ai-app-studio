@@ -127,6 +127,7 @@
         <p class="steps__note">💡 ドメインをサーバーにつなぐ設定は、ドメインの管理画面でサーバーのIPアドレスを登録するだけ。Cloudflare（無料）とつなげば、これも自動になります。</p>
         <p class="steps__note">💡 アプリを直したときも、GitHubの中身を新しくするだけで、公開中のアプリも自動で最新になります。</p>
         <p class="steps__note">🤖 アプリは、Claude Code や ChatGPT（Codex）に GitHub をつないで作ります。全体の流れは<a href="{{ url_for('guide_build') }}">「AIで作って公開するまで」</a>で説明しています。</p>
+        <p class="steps__note">📖 画面の見方や、すべての機能の使い方は<a href="{{ url_for('guide_manual') }}">「AI App Studio 取扱説明書」</a>にまとめています。</p>
       </div>
     </section>
 
@@ -418,6 +419,7 @@
         <a href="#features">できること</a>
         <a href="#plans">プラン</a>
         <a href="#support">有料サポート</a>
+        <a href="{{ url_for('guide_manual') }}">取扱説明書</a>
         <a href="{{ url_for('guide_build') }}">AIで作って公開するまで</a>
         <a href="{{ url_for('guide_github') }}">GitHubの登録方法</a>
         <a href="{{ url_for('guide_xserver') }}">エックスサーバーVPSの登録方法</a>
