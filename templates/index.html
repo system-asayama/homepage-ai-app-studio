@@ -229,7 +229,7 @@
             <p class="small">※ レビューは、良い点も気になった点も、感じたままに書いてください。評価の内容を条件にすることはありません。<br>※ いただいたレビューは、無料モニターとして提供を受けた方の感想であることを明記して、このサイトなどでご紹介させていただくことがあります。<br>※ 定員になり次第、受付を終了します。</p>
           </div>
           {% if monitor_slots_left > 0 %}
-          <a href="{{ url_for('index', apply='monitor') }}#contact" class="btn btn--primary btn--block">無料モニターに応募する</a>
+          <a href="#contact" class="btn btn--primary btn--block">無料モニターに応募する</a>
           {% else %}
           <p class="monitor__closed">無料モニターの受付は終了しました。たくさんのご応募ありがとうございました。<br><a href="#support">有料の完全コンサルティングプラン</a>は引き続きお申し込みいただけます。</p>
           {% endif %}
@@ -396,29 +396,16 @@
           <p class="section__desc">無料モニターへの応募、有料サポート（初期設定のみ／完全コンサルティング）・「おまかせ公開プラン」のお申し込み・ご質問はこちらから。<br><span class="small">※ 基本プラン（無料）の設定方法についての個別サポートは行っていません。ページ下の各利用ガイドをご覧ください。</span></p>
         </div>
 
-        {% with messages = get_flashed_messages(with_categories=true) %}
-          {% for category, message in messages %}
-            <div class="alert alert--{{ category }}">{{ message }}</div>
-          {% endfor %}
-        {% endwith %}
-
-        <form class="form" action="{{ url_for('contact') }}" method="post">
-          <div class="form__row">
-            <label><span class="form__label">お名前 <span class="req">必須</span></span>
-              <input type="text" name="name" required maxlength="100" autocomplete="name">
-            </label>
-            <label><span class="form__label">会社名・お店の名前</span>
-              <input type="text" name="company" maxlength="200" autocomplete="organization">
-            </label>
-          </div>
-          <label><span class="form__label">メールアドレス <span class="req">必須</span></span>
-            <input type="email" name="email" required maxlength="200" autocomplete="email">
-          </label>
-          <label><span class="form__label">内容 <span class="req">必須</span></span>
-            <textarea name="message" rows="6" required maxlength="5000" placeholder="例：完全コンサルティングプランの料金と進め方を知りたいです">{{ prefill_message }}</textarea>
-          </label>
-          <button type="submit" class="btn btn--primary btn--block">送信する</button>
-        </form>
+        <div class="contact-ext reveal">
+          <p>お申し込み・ご質問は、下のボタンから<strong>お問い合わせフォーム</strong>（別のページが開きます）にお送りください。<br>お問い合わせ内容の最初に、次のどれかを書いていただくとスムーズです。</p>
+          <ul class="contact-ext__list">
+            {% if monitor_slots_left > 0 %}<li><strong>【無料モニター応募】</strong>作りたいアプリ（例：美容室の予約アプリ）と「レビューに協力します」</li>{% endif %}
+            <li><strong>【初期設定のみプラン】</strong>使うサーバー・ドメイン（決まっていれば）</li>
+            <li><strong>【完全コンサルティング】</strong>作りたいアプリの内容</li>
+            <li><strong>【おまかせ公開プラン】</strong>ご質問の内容</li>
+          </ul>
+          <a href="{{ contact_url }}" target="_blank" rel="noopener" class="btn btn--primary btn--block">お問い合わせフォームを開く ↗</a>
+        </div>
       </div>
     </section>
   </main>
