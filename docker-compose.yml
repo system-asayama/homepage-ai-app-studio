@@ -10,6 +10,7 @@ services:
       DATABASE_URL: postgresql://app:app@db:5432/homepage_ai_app_studio
       SECRET_KEY: ${SECRET_KEY:-}
       AAS_URL: ${AAS_URL:-}
+      MONITOR_SLOTS_LEFT: ${MONITOR_SLOTS_LEFT:-}
     depends_on:
       - db
     restart: unless-stopped
