@@ -83,6 +83,11 @@ def guide_ai():
     return render_template("guide_ai.html")
 
 
+@app.route("/guide/dns-firewall")
+def guide_dns():
+    return render_template("guide_dns.html")
+
+
 @app.route("/contact", methods=["POST"])
 def contact():
     name = request.form.get("name", "").strip()

@@ -102,7 +102,7 @@
             <span class="step__num">1</span>
             <h3>サーバーとドメインを用意</h3>
             <p>エックスサーバーVPS・ConoHa VPS・さくらのVPSなどでサーバーを借り、公開に使うドメイン（例：my-shop.jp）を取得します。</p>
-            <p class="step__link"><a href="{{ url_for('guide_xserver') }}">📘 エックスサーバーVPSの登録方法</a><br><a href="{{ url_for('guide_conoha') }}">📘 ConoHa VPSの登録方法</a></p>
+            <p class="step__link"><a href="{{ url_for('guide_xserver') }}">📘 エックスサーバーVPSの登録方法</a><br><a href="{{ url_for('guide_conoha') }}">📘 ConoHa VPSの登録方法</a><br><a href="{{ url_for('guide_dns') }}">📘 DNS設定・パケットフィルターの解説</a></p>
           </li>
           <li class="step reveal">
             <span class="step__num">2</span>
@@ -351,6 +351,7 @@
         <a href="{{ url_for('guide_github') }}">GitHubの登録方法</a>
         <a href="{{ url_for('guide_xserver') }}">エックスサーバーVPSの登録方法</a>
         <a href="{{ url_for('guide_conoha') }}">ConoHa VPSの登録方法</a>
+        <a href="{{ url_for('guide_dns') }}">DNS設定・パケットフィルター</a>
         <a href="{{ url_for('guide_ai') }}">Claude・ChatGPTとのつなぎ方</a>
         <a href="#security">安全への取り組み</a>
         <a href="#faq">よくある質問</a>

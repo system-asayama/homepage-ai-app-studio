@@ -1,0 +1,211 @@
+{% extends "guide_base.html" %}
+{% block title %}DNS設定とパケットフィルターの解説{% endblock %}
+{% block description %}自分のドメインでアプリを公開するときに必要な「DNS設定」と、サーバーの通信を許可する「パケットフィルター（セキュリティグループ）」を、はじめての方向けにやさしく説明します。{% endblock %}
+{% block content %}
+    <section class="guide-hero">
+      <div class="container container--narrow">
+        <p class="crumb"><a href="{{ url_for('index') }}">トップ</a> › 利用ガイド</p>
+        <p class="section__eyebrow">GUIDE</p>
+        <h1 class="guide-hero__title">DNS設定とパケットフィルターの解説</h1>
+        <p class="guide-hero__lead">
+          自分のドメインでアプリを公開するときに必要な、2つの設定のお話です。<br>
+          むずかしそうな名前ですが、やることは「1行の登録」と「3つの許可」だけです。
+        </p>
+        <ul class="guide-meta">
+          <li>⏱ かかる時間：<strong>約10分</strong>（反映待ちを除く）</li>
+          <li>💴 料金：<strong>無料</strong></li>
+          <li>📝 用意するもの：<strong>サーバーのIPアドレス・使うドメイン</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container container--narrow guide">
+      <nav class="toc" aria-label="もくじ">
+        <p class="toc__title">📑 もくじ</p>
+        <ol>
+          <li><a href="#basics">まずは、しくみをざっくり</a></li>
+          <li><a href="#record">DNS設定：登録するのは1行だけ</a></li>
+          <li><a href="#where">DNS設定：どこで登録する？（いちばん大事）</a></li>
+          <li><a href="#check">DNS設定：反映されたか確かめる</a></li>
+          <li><a href="#cloudflare">DNS設定を自動にする（Cloudflare）</a></li>
+          <li><a href="#filter">パケットフィルター：3つの通信を許可する</a></li>
+          <li><a href="#trouble">よくある失敗と直し方</a></li>
+        </ol>
+      </nav>
+
+      <!-- 1 -->
+      <section class="guide-sec" id="basics">
+        <h2><span class="guide-sec__num">1</span>まずは、しくみをざっくり</h2>
+        <p>インターネットのサーバーには、<code>85.131.243.201</code> のような<strong>数字の住所（IPアドレス）</strong>がついています。でも数字は覚えにくいので、人は <code>yoyaku.my-shop.jp</code> のような<strong>名前（ドメイン）</strong>を使います。</p>
+        <table class="terms">
+          <tr><th>ことば</th><th>たとえると</th><th>やること</th></tr>
+          <tr><td>DNS設定</td><td>「この名前の店は、この住所です」と書いた<strong>電話帳</strong></td><td>ドメインとIPアドレスを結びつける1行を登録する</td></tr>
+          <tr><td>パケットフィルター</td><td>サーバーの入口にいる<strong>門番</strong></td><td>「この通信は通してOK」と門番に伝える</td></tr>
+        </table>
+        <div class="flow-mini">
+          <span>👤 URLを開く</span><b>→</b><span>📖 DNS（住所を調べる）</span><b>→</b><span>🚪 パケットフィルター（門番）</span><b>→</b><span>🖥 あなたのアプリ</span>
+        </div>
+        <p>どちらか片方でも抜けていると、アプリは表示されません。逆に、この2つができていれば、あとは AI App Studio がぜんぶ自動で設定します。</p>
+      </section>
+
+      <!-- 2 -->
+      <section class="guide-sec" id="record">
+        <h2><span class="guide-sec__num">2</span>DNS設定：登録するのは1行だけ</h2>
+        <p>ドメインの管理画面（「DNSレコード設定」「DNS設定」などの名前）で、次の1行を追加します。この1行を「<strong>Aレコード</strong>」と呼びます。</p>
+        <table class="terms">
+          <tr><th>項目</th><th>入れるもの</th><th>例</th></tr>
+          <tr><td>種別（タイプ）</td><td><strong>A</strong>（「A(通常)」と表示されることも）</td><td>A</td></tr>
+          <tr><td>ホスト名（名称）</td><td>ドメインの前につける名前</td><td><code>yoyaku</code></td></tr>
+          <tr><td>内容（値）</td><td>サーバーの<strong>IPアドレス</strong></td><td><code>85.131.243.201</code></td></tr>
+          <tr><td>TTL</td><td>そのまま（初めから入っている数字）でOK</td><td>3600</td></tr>
+        </table>
+        <h3 class="guide-h3">ホスト名の決め方</h3>
+        <p>ドメイン <code>my-shop.jp</code> を持っている場合、ホスト名によって公開されるURLが変わります。</p>
+        <table class="terms">
+          <tr><th>ホスト名</th><th>公開されるURL</th><th>こんなときに</th></tr>
+          <tr><td><code>yoyaku</code></td><td>https://yoyaku.my-shop.jp</td><td>アプリごとに名前を分けたいとき（<strong>おすすめ</strong>）</td></tr>
+          <tr><td>空欄 または <code>@</code></td><td>https://my-shop.jp</td><td>ドメインそのものでアプリを公開したいとき</td></tr>
+          <tr><td><code>www</code></td><td>https://www.my-shop.jp</td><td>www つきでも開けるようにしたいとき</td></tr>
+        </table>
+        <div class="tip">💡 ホスト名を変えれば、<strong>1つのドメインで、いくつでもアプリを公開</strong>できます（<code>yoyaku.my-shop.jp</code>、<code>uriage.my-shop.jp</code> など）。そのたびに1行ずつ追加します。</div>
+        <div class="tip">💡 「CNAME」「MX」「TXT」など、ほかの種類の行がすでに入っていても、消す必要はありません（メールなどで使っています）。追加するのは A の1行だけです。</div>
+      </section>
+
+      <!-- 3 -->
+      <section class="guide-sec" id="where">
+        <h2><span class="guide-sec__num">3</span>DNS設定：どこで登録する？（いちばん大事）</h2>
+        <p>つまずく原因でいちばん多いのが、<strong>「設定する画面がちがう」</strong>ことです。</p>
+        <p>ドメインには「<strong>ネームサーバー</strong>」という設定があり、<strong>電話帳（DNS）をどの会社に置いているか</strong>が決まっています。DNSの登録は、<strong>ネームサーバーが向いている会社の画面</strong>でしか効きません。ドメインを買った会社と同じとは限りません。</p>
+        <ol class="gsteps">
+          <li class="gstep">
+            <h3>ネームサーバーを確認する</h3>
+            <p>ドメインを買った会社の管理画面で、そのドメインの「<strong>ネームサーバー設定</strong>」を開き、入っている名前を見ます。</p>
+          </li>
+          <li class="gstep">
+            <h3>下の表で、設定する場所を探す</h3>
+            <table class="terms">
+              <tr><th>ネームサーバーの名前に入っている文字</th><th>DNSを設定する画面</th></tr>
+              <tr><td>xserver / xdomain</td><td>エックスサーバーの「<strong>DNSレコード設定</strong>」</td></tr>
+              <tr><td>conoha</td><td>ConoHa の「<strong>DNS</strong>」</td></tr>
+              <tr><td>cloudflare</td><td>Cloudflare の「<strong>DNS</strong>」→「Records」</td></tr>
+              <tr><td>dnsv（お名前.com）</td><td>お名前.com の「<strong>DNS設定／転送設定</strong>」</td></tr>
+              <tr><td>sakura</td><td>さくらインターネットの「<strong>ゾーン編集</strong>」</td></tr>
+            </table>
+          </li>
+        </ol>
+        <div class="warn">⚠️ <strong>よくある例：</strong>エックスサーバーでドメインを買ったけれど、ネームサーバーを ConoHa に変えている。この場合、エックスサーバーの「DNSレコード設定」にいくら登録しても反映されません。<strong>ConoHa の DNS 画面</strong>で登録します。</div>
+        <div class="tip">💡 わからないときは、ネームサーバーの画面を写真に撮って<a href="{{ url_for('index') }}#contact">お問い合わせ</a>ください。どこで設定すればよいかお伝えします。</div>
+      </section>
+
+      <!-- 4 -->
+      <section class="guide-sec" id="check">
+        <h2><span class="guide-sec__num">4</span>DNS設定：反映されたか確かめる</h2>
+        <p>登録してから世界中に行き渡るまで、<strong>数分〜1時間ほど</strong>かかります（まれに1日ほど）。</p>
+        <p>パソコンで、Windows なら「コマンドプロンプト」、Mac なら「ターミナル」を開き、次のように入れて Enter を押します（<code>yoyaku.my-shop.jp</code> は自分のものに置きかえます）。</p>
+        <pre class="code">nslookup yoyaku.my-shop.jp</pre>
+        <p>結果の最後のほうに出る <strong>Address（アドレス）</strong>が、<strong>あなたのサーバーのIPアドレスと同じ</strong>なら反映済みです。</p>
+        <ul class="plain-list">
+          <li>✅ 自分のサーバーのIPが出る → 反映済み。「🚀 自動セットアップを開始」を押してOK</li>
+          <li>⏳ 「見つかりません（can't find / NXDOMAIN）」→ まだ反映されていないか、設定する画面がちがう</li>
+          <li>⚠️ 別のIPが出る → どこかに別の登録が残っている（<a href="#trouble">よくある失敗</a>を参照）</li>
+        </ul>
+        <div class="tip">💡 反映前に公開すると「鍵マーク（SSL証明書）」の取得だけ失敗することがあります。あわてなくて大丈夫です。反映を待ってから、AI App Studio の「<strong>🔒 SSL 証明書を再発行</strong>」を押せば直ります。</div>
+      </section>
+
+      <!-- 5 -->
+      <section class="guide-sec" id="cloudflare">
+        <h2><span class="guide-sec__num">5</span>DNS設定を自動にする（Cloudflare）</h2>
+        <p>毎回の登録が面倒なら、無料の <strong>Cloudflare（クラウドフレア）</strong>に DNS をまかせると、AI App Studio が公開のたびに<strong>Aレコードを自動で登録</strong>します。ドメインは今の会社で買ったままでOKです。</p>
+        <ol class="gsteps">
+          <li class="gstep">
+            <h3>Cloudflare に無料登録して、ドメインを追加</h3>
+            <p>メールアドレスとパスワードで登録し、「Add a domain（ドメインを追加）」から自分のドメインを入れます。プランは <strong>Free（無料）</strong>を選びます。クレジットカードは不要です。</p>
+          </li>
+          <li class="gstep">
+            <h3>ネームサーバーを Cloudflare に変える</h3>
+            <p>Cloudflare に表示される2つのネームサーバー（例：<code>xxx.ns.cloudflare.com</code>）を、ドメインを買った会社の「ネームサーバー設定」に入れて保存します。Cloudflare の画面で「Active」になれば完了です。</p>
+            <div class="warn">⚠️ ネームサーバーを変えると、それまでの会社の DNS 設定は使われなくなります。メールなどで使っている行があれば、Cloudflare 側にも同じものがあるか確認してください（Cloudflare が自動で読み込んでくれることが多いです）。</div>
+          </li>
+          <li class="gstep">
+            <h3>Cloudflare で「APIトークン」を作る</h3>
+            <p>Cloudflare の「My Profile（プロフィール）」→「API Tokens」→「Create Token」で、<strong>Edit zone DNS</strong> のひな形を選んで作成し、表示された文字列をコピーします（1回しか表示されません）。</p>
+          </li>
+          <li class="gstep">
+            <h3>AI App Studio に登録</h3>
+            <p>メニューの <span class="kbd">🔗 外部連携</span> → <span class="kbd">🌐 DNS連携（Cloudflare/Xserver）</span> を開き、コピーしたトークンを貼り付けて登録します。</p>
+          </li>
+        </ol>
+        <div class="tip">💡 Cloudflare の DNS 画面で、雲のマーク（Proxy）が<strong>オレンジ色</strong>になっていると、鍵マークの取得に失敗することがあります。AI App Studio が自動で作る行はグレー（DNS only）になっています。手で追加するときも <strong>グレー（DNS only）</strong>にしてください。</div>
+      </section>
+
+      <!-- 6 -->
+      <section class="guide-sec" id="filter">
+        <h2><span class="guide-sec__num">6</span>パケットフィルター：3つの通信を許可する</h2>
+        <p>VPS には、知らない相手からの通信を止める<strong>門番</strong>の機能があります。会社によって名前がちがいます。</p>
+        <table class="terms">
+          <tr><th>サーバーの会社</th><th>門番の名前</th><th>設定する場所</th></tr>
+          <tr><td>エックスサーバーVPS</td><td>パケットフィルター</td><td>VPS管理画面 →「パケットフィルター設定」</td></tr>
+          <tr><td>ConoHa VPS</td><td>セキュリティグループ</td><td>サーバーの「ネットワーク情報」など</td></tr>
+          <tr><td>さくらのVPS</td><td>パケットフィルター</td><td>コントロールパネルのサーバー設定</td></tr>
+        </table>
+        <p>どの会社でも、許可するのは次の<strong>3つだけ</strong>です。</p>
+        <table class="terms">
+          <tr><th>許可する通信</th><th>なんのため？</th><th>閉じているとどうなる？</th></tr>
+          <tr><td>SSH（ポート 22）</td><td>AI App Studio がサーバーにつないで設定するため</td><td>サーバー登録が「タイムアウト」になる</td></tr>
+          <tr><td>Web（ポート 80）</td><td>アプリを見られるようにする・鍵マークを取得するため</td><td>鍵マークの取得に失敗する</td></tr>
+          <tr><td>Web（ポート 443）</td><td>鍵マーク付き（https）でアプリを見られるようにするため</td><td>アプリが表示されない</td></tr>
+        </table>
+        <p>会社ごとの画面での手順は、それぞれのガイドで説明しています。</p>
+        <ul class="plain-list">
+          <li><a href="{{ url_for('guide_xserver') }}#filter">📘 エックスサーバーVPSのパケットフィルター設定</a></li>
+          <li><a href="{{ url_for('guide_conoha') }}#sg">📘 ConoHa VPSのセキュリティグループ設定</a></li>
+        </ul>
+        <div class="warn">⚠️ 「すべて許可」や、フィルターそのものを「OFF」にするのはやめましょう。アプリの動作に必要なのは上の3つだけです。データベースなどのほかの入口を開けると、外から狙われやすくなります。</div>
+        <div class="tip">💡 ConoHa は、AI App Studio に「ConoHa API 設定」を登録すると、SSH（ポート22）だけ自動で開けられます。Web（80・443）は手で追加してください。</div>
+        <div class="tip">💡 サーバーの中のファイアウォール（ufw など）を自分で有効にしている場合は、そちらでも同じ3つを許可してください。特に何もしていなければ、気にしなくて大丈夫です。</div>
+      </section>
+
+      <!-- 7 -->
+      <section class="guide-sec" id="trouble">
+        <h2><span class="guide-sec__num">7</span>よくある失敗と直し方</h2>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>DNSに登録したのに、いつまでも反映されません。</summary>
+            <p>ほとんどの場合、<strong>ネームサーバーが向いていない会社の画面</strong>で登録しています。<a href="#where">「3. どこで登録する？」</a>でネームサーバーを確認し、正しい画面で登録し直してください。</p>
+          </details>
+          <details class="faq__item">
+            <summary>nslookup で、自分のサーバーではない別のIPが出ます。</summary>
+            <p>次のどれかが考えられます。</p>
+            <ul class="plain-list">
+              <li><strong>ホスト名が「*」の行がある</strong>：「*」は「登録していない名前はぜんぶここへ」という意味です。自分のホスト名（例：<code>yoyaku</code>）の A レコードを追加すれば、そちらが優先されます。</li>
+              <li><strong>同じホスト名の古い行が残っている</strong>：古い A レコードや CNAME を削除します。</li>
+              <li><strong>まだ古い情報が残っている</strong>：変更前の情報がしばらく残ることがあります。TTL の時間（多くは1時間）ほど待ってください。</li>
+            </ul>
+          </details>
+          <details class="faq__item">
+            <summary>鍵マーク（SSL証明書）の取得に失敗しました。</summary>
+            <p>DNS が自分のサーバーを向いていない、または Web（ポート80）が閉じていることが原因です。nslookup で自分のIPが出ること、パケットフィルターで 80・443 が許可されていることを確認してから、AI App Studio の「🔒 SSL 証明書を再発行」を押してください。何度押しても安全です。</p>
+          </details>
+          <details class="faq__item">
+            <summary>サーバーの登録が「タイムアウト（timed out）」になります。</summary>
+            <p>パケットフィルター（セキュリティグループ）で <strong>SSH（ポート22）</strong>が許可されていません。<a href="#filter">「6. パケットフィルター」</a>を確認してください。</p>
+          </details>
+          <details class="faq__item">
+            <summary>http では開けるのに、https（鍵マーク付き）で開けません。</summary>
+            <p>パケットフィルターで <strong>Web（ポート443）</strong>が許可されていない可能性があります。</p>
+          </details>
+          <details class="faq__item">
+            <summary>IPv6 の「AAAA」という行がすでにあります。</summary>
+            <p>同じホスト名で、別のサーバーを向いた AAAA レコードがあると、つながったりつながらなかったりします。今回のアプリで使わないなら削除してください。</p>
+          </details>
+        </div>
+        <p class="small">※ 各社の画面のデザインや名前は、変わることがあります。</p>
+      </section>
+
+      <div class="guide-next">
+        <p class="guide-next__title">2つの設定ができたら、あとはボタンを押すだけです</p>
+        <p>アプリとサーバー・ドメインを選んで「🚀 自動セットアップを開始」を押せば、むずかしい設定はぜんぶ自動です。</p>
+        <a href="{{ url_for('index') }}#how" class="btn btn--primary">公開までの流れを見る</a>
+      </div>
+    </div>
+{% endblock %}
