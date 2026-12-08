@@ -48,6 +48,7 @@ def save_inquiry(name, email, company, message):
         return False
 
 
+BLOG_URL = "https://note.com/systemz_eirishi"
 XSERVER_AFF_URL = "https://px.a8.net/svt/ejp?a8mat=4BILSZ+GDF5O2+CO4+25FF82"
 XSERVER_AFF_PIXEL = "https://www13.a8.net/0.gif?a8mat=4BILSZ+GDF5O2+CO4+25FF82"
 
@@ -55,6 +56,7 @@ XSERVER_AFF_PIXEL = "https://www13.a8.net/0.gif?a8mat=4BILSZ+GDF5O2+CO4+25FF82"
 @app.context_processor
 def inject_links():
     links = {
+        "blog_url": BLOG_URL,
         # エックスサーバーVPS のアフィリエイト（A8.net）
         "xserver_aff_url": XSERVER_AFF_URL,
         "xserver_aff_pixel": XSERVER_AFF_PIXEL,
