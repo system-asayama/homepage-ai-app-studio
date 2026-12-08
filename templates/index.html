@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI App Studio｜作ったアプリを、ボタンひとつでインターネットに。</title>
-  <meta name="description" content="AI App Studio（AIアプリスタジオ）は、作ったアプリをボタンひとつでインターネットに公開できるサービスです。サーバーの契約も、むずかしい設定もいりません。パソコンに詳しくない方でも、すぐに公開できます。">
+  <title>AI App Studio｜作ったアプリを、かんたんにインターネットに。むずかしい設定はぜんぶ自動。</title>
+  <meta name="description" content="AI App Studio（AIアプリスタジオ）は、作ったアプリをかんたんにインターネットに公開できるサービスです。借りたサーバーの情報を入れるだけで、むずかしい設定はすべて自動。パソコンに詳しくない方でも公開できます。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -20,6 +20,7 @@
       <nav class="nav">
         <a href="#how">使い方</a>
         <a href="#features">できること</a>
+        <a href="#plans">プラン</a>
         <a href="#faq">よくある質問</a>
         {% if login_url %}<a href="{{ login_url }}">ログイン</a>{% endif %}
         <a href="{{ register_url }}" class="btn btn--small">無料で登録</a>
@@ -34,16 +35,16 @@
       <div class="container hero__grid">
         <div>
           <p class="hero__eyebrow">AIアプリスタジオ</p>
-          <h1 class="hero__title"><span class="nw">作ったアプリを、</span><br><span class="grad"><span class="nw">ボタンひとつで</span></span><br><span class="nw">インターネットに。</span></h1>
+          <h1 class="hero__title"><span class="nw">作ったアプリを、</span><br><span class="nw">インターネットに。</span><br><span class="grad"><span class="nw">むずかしい設定は、</span><span class="nw">ぜんぶ自動。</span></span></h1>
           <p class="hero__lead">
-            サーバーの契約も、むずかしい設定も、いりません。<br>
-            「おまかせで公開」を押すだけで、あなたのアプリに<br class="pc-only">URLができて、誰でも使えるようになります。
+            借りたサーバーの情報を入れるだけ。<br>
+            むずかしい設定はAI App Studioがぜんぶ自動でやるので、<br class="pc-only">あなたのアプリにURLができて、誰でも使えるようになります。
           </p>
           <div class="hero__cta">
             <a href="{{ register_url }}" class="btn btn--primary">無料で登録する</a>
             <a href="#how" class="btn btn--ghost">使い方を見る</a>
           </div>
-          <p class="hero__note"><span class="nw">✓ パソコンに詳しくなくてもOK</span>　<span class="nw">✓ 設定は全部おまかせ</span></p>
+          <p class="hero__note"><span class="nw">✓ パソコンに詳しくなくてもOK</span>　<span class="nw">✓ むずかしい設定は自動</span></p>
         </div>
 
         <!-- 画面イメージ -->
@@ -54,9 +55,10 @@
               <div class="mock__head">
                 <strong>📱 お店の予約アプリ</strong>
               </div>
-              <div class="bigbtn">🪄 おまかせで公開</div>
+              <div class="demo__server">🖥 公開先：わたしのサーバー（VPS）</div>
+              <div class="bigbtn">🚀 自動で公開する</div>
               <ul class="checklist">
-                <li><span class="dot dot--ok"></span>アプリを準備しています… 完了</li>
+                <li><span class="dot dot--ok"></span>サーバーの設定… 自動で完了</li>
                 <li><span class="dot dot--ok"></span>インターネットに公開… 完了</li>
                 <li><span class="dot dot--ok"></span>🔒 安全な通信（鍵マーク）… 完了</li>
               </ul>
@@ -80,10 +82,10 @@
         </div>
         <div class="worries">
           <div class="worry reveal">💭 AIでアプリを作れたけど、<br><strong>みんなに使ってもらう方法がわからない</strong></div>
-          <div class="worry reveal">💭 「サーバー」や「設定」と言われても、<br><strong>何をすればいいのかわからない</strong></div>
+          <div class="worry reveal">💭 サーバーは借りてみたけど、<br><strong>そのあと何を設定すればいいのかわからない</strong></div>
           <div class="worry reveal">💭 公開してみたけど動かない。<br><strong>どこが悪いのか見当もつかない</strong></div>
         </div>
-        <p class="worries__answer reveal">AI App Studio なら、<span class="grad">ボタンを押すだけで解決</span>します。</p>
+        <p class="worries__answer reveal">AI App Studio なら、<span class="grad">むずかしい設定はぜんぶ自動</span>です。</p>
       </div>
     </section>
 
@@ -92,10 +94,10 @@
       <div class="container">
         <div class="section__head">
           <p class="section__eyebrow">HOW TO USE</p>
-          <h2 class="section__title">公開まで、たったの3ステップ</h2>
-          <p class="section__desc">むずかしい作業は、すべてAI App Studioが代わりにやります。</p>
+          <h2 class="section__title">公開まで、たったの4ステップ</h2>
+          <p class="section__desc">入力するのは、最初の情報だけ。むずかしい作業は、すべてAI App Studioが代わりにやります。</p>
         </div>
-        <ol class="steps">
+        <ol class="steps steps--4">
           <li class="step reveal">
             <span class="step__num">1</span>
             <h3>登録して、GitHubとつなぐ</h3>
@@ -103,13 +105,18 @@
           </li>
           <li class="step reveal">
             <span class="step__num">2</span>
-            <h3>公開したいアプリを選ぶ</h3>
-            <p>GitHubに保管してあるアプリの一覧から、公開したいものを選びます。</p>
+            <h3>借りたサーバーを登録</h3>
+            <p>エックスサーバーVPS・ConoHa VPS・さくらのVPSなどで借りたサーバーの、IPアドレスとパスワードを入れるだけ。</p>
           </li>
           <li class="step reveal">
             <span class="step__num">3</span>
-            <h3>「おまかせで公開」を押す</h3>
-            <p>あとは待つだけ。しばらくすると、あなたのアプリのURLができあがります。そのURLを送れば、誰でも使えます。</p>
+            <h3>アプリを選んで「自動で公開」</h3>
+            <p>公開したいアプリと、公開先のサーバーを選んでボタンを押します。むずかしい設定は全部自動です。</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">4</span>
+            <h3>URLができたら完成</h3>
+            <p>しばらく待つと公開完了。自分のドメインを登録しておけば、鍵マーク付きのURLで公開されます。そのURLを送れば、誰でも使えます。</p>
           </li>
         </ol>
         <p class="steps__note">💡 アプリを直したときも、GitHubの中身を新しくするだけで、公開中のアプリも自動で最新になります。</p>
@@ -126,13 +133,13 @@
         <div class="cards">
           <article class="card reveal">
             <div class="card__icon">🪄</div>
-            <h3>ボタンひとつで公開</h3>
-            <p>サーバーを借りる必要はありません。こちらで用意した場所に、ボタンひとつで公開できます。</p>
+            <h3>サーバーの設定は全部自動</h3>
+            <p>本来は専門知識が必要なサーバーの設定を、すべて自動で行います。入力するのはIPアドレスとパスワードだけ。</p>
           </article>
           <article class="card reveal">
             <div class="card__icon">🔒</div>
             <h3>安全なURLも自動で</h3>
-            <p>ブラウザに鍵マークがつく、安全な通信の設定も自動。むずかしい手続きはいりません。</p>
+            <p>自分のドメイン（URL）を登録すれば、ブラウザに鍵マークがつく安全な通信の設定も自動。むずかしい手続きはいりません。</p>
           </article>
           <article class="card reveal">
             <div class="card__icon">🔄</div>
@@ -158,6 +165,40 @@
       </div>
     </section>
 
+    <!-- Plans -->
+    <section class="section" id="plans">
+      <div class="container container--narrow">
+        <div class="section__head">
+          <p class="section__eyebrow">PLANS</p>
+          <h2 class="section__title">公開のしかたは、2つから選べます</h2>
+        </div>
+        <div class="plans">
+          <div class="plan reveal">
+            <p class="plan__tag">基本</p>
+            <h3>自分のサーバーに公開</h3>
+            <p class="plan__lead">借りたサーバーを登録して公開します。</p>
+            <ul>
+              <li>エックスサーバーVPS・ConoHa VPS・さくらのVPS などに対応</li>
+              <li>IPアドレスとパスワードを入れるだけ</li>
+              <li>サーバーの設定は全部自動</li>
+            </ul>
+            <a href="{{ register_url }}" class="btn btn--primary btn--block">無料で登録する</a>
+          </div>
+          <div class="plan plan--accent reveal">
+            <p class="plan__tag">別プラン</p>
+            <h3>おまかせ公開プラン</h3>
+            <p class="plan__lead">サーバーを借りるのも面倒、という方に。</p>
+            <ul>
+              <li>サーバーの契約・登録がいらない</li>
+              <li>運営が用意した場所に、ボタンひとつで公開</li>
+              <li>URLも自動で用意</li>
+            </ul>
+            <a href="#contact" class="btn btn--ghost btn--block">プランについて問い合わせる</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Compare -->
     <section class="section section--alt" id="compare">
       <div class="container container--narrow">
@@ -170,7 +211,7 @@
           <div class="compare__col">
             <h3>自分でやる場合</h3>
             <ul>
-              <li>サーバーを探して契約する</li>
+              <li>サーバーを借りたあと、何をすればいいか調べる</li>
               <li>専門的な設定を何十項目も行う</li>
               <li>鍵マーク（安全な通信）の手続きをする</li>
               <li>動かないときは自力で調べる</li>
@@ -179,9 +220,9 @@
           <div class="compare__col compare__col--accent">
             <h3>AI App Studio</h3>
             <ul>
-              <li>サーバーの契約はいらない</li>
-              <li>設定は全部おまかせ</li>
-              <li>鍵マークも自動でつく</li>
+              <li>借りたサーバーの情報を入れるだけ</li>
+              <li>専門的な設定は全部自動</li>
+              <li>鍵マークの手続きも自動</li>
               <li>動かない原因はAIが説明</li>
             </ul>
           </div>
@@ -226,7 +267,7 @@
         <div class="faq">
           <details class="faq__item">
             <summary>パソコンやプログラミングに詳しくなくても使えますか？</summary>
-            <p>はい。むずかしい設定はすべてAI App Studioが行います。画面の案内にそってボタンを押していくだけで公開できます。</p>
+            <p>はい。むずかしい設定はすべてAI App Studioが行います。入力するのはサーバーのIPアドレスとパスワードくらいで、あとは画面の案内にそってボタンを押していくだけです。</p>
           </details>
           <details class="faq__item">
             <summary>GitHub（ギットハブ）って何ですか？</summary>
@@ -241,8 +282,12 @@
             <p>新しくしたアプリが動かないときは、自動で前の状態に戻ります。原因はAIがわかりやすく説明するので、それを見ながら直せます。</p>
           </details>
           <details class="faq__item">
-            <summary>登録したら、すぐに「おまかせで公開」を使えますか？</summary>
-            <p>「おまかせで公開」は、運営が許可した方からご利用いただいています。登録後、下のフォームから「使いたい」とお知らせください。</p>
+            <summary>サーバーはどこで借りればいいですか？</summary>
+            <p>エックスサーバーVPS・ConoHa VPS・さくらのVPS などの「VPS（仮想専用サーバー）」に対応しています。借りたときに決めたIPアドレスとパスワードを登録するだけで使えます。</p>
+          </details>
+          <details class="faq__item">
+            <summary>サーバーを借りずに公開することはできますか？</summary>
+            <p>別プランの「おまかせ公開プラン」なら、運営が用意した場所に公開できるので、サーバーを借りる必要はありません。ご希望の方は下のフォームからお問い合わせください。</p>
           </details>
           <details class="faq__item">
             <summary>AIの機能にお金はかかりますか？</summary>
@@ -258,7 +303,7 @@
         <div class="section__head">
           <p class="section__eyebrow">CONTACT</p>
           <h2 class="section__title">利用申請・お問い合わせ</h2>
-          <p class="section__desc">「おまかせで公開」を使いたい方や、わからないことがある方は、お気軽にどうぞ。</p>
+          <p class="section__desc">「おまかせ公開プラン」のご相談や、わからないことがある方は、お気軽にどうぞ。</p>
         </div>
 
         {% with messages = get_flashed_messages(with_categories=true) %}
@@ -280,7 +325,7 @@
             <input type="email" name="email" required maxlength="200" autocomplete="email">
           </label>
           <label><span class="form__label">内容 <span class="req">必須</span></span>
-            <textarea name="message" rows="6" required maxlength="5000" placeholder="例：「おまかせで公開」を使いたいです（登録したメールアドレス：〜）"></textarea>
+            <textarea name="message" rows="6" required maxlength="5000" placeholder="例：おまかせ公開プランについて詳しく知りたいです"></textarea>
           </label>
           <button type="submit" class="btn btn--primary btn--block">送信する</button>
         </form>
@@ -294,6 +339,7 @@
       <nav class="footer__nav">
         <a href="#how">使い方</a>
         <a href="#features">できること</a>
+        <a href="#plans">プラン</a>
         <a href="#security">安全への取り組み</a>
         <a href="#faq">よくある質問</a>
         <a href="#contact">お問い合わせ</a>
